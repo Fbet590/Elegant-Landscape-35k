@@ -147,6 +147,20 @@ export function HeroSection() {
         phone: textInputs.phone,
       }
 
+      // Fire the Lead event first so a slow or failed webhook can never swallow it
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq(
+          "track",
+          "Lead",
+          {
+            content_name: "Free Quote Request",
+            value: 0,
+            currency: "USD",
+          },
+          { eventID: `lead-${Date.now()}` }
+        )
+      }
+
       // Send to webhook via server-side API route to avoid CORS issues
       try {
         await fetch("/api/submit-quote", {
@@ -156,15 +170,6 @@ export function HeroSection() {
         })
       } catch {
         // Still show thank-you even if webhook fails
-      }
-
-      // Fire Facebook Pixel Lead event
-      if (typeof window !== "undefined" && typeof window.fbq === "function") {
-        window.fbq("track", "Lead", {
-          content_name: "Free Quote Request",
-          value: 0,
-          currency: "USD",
-        })
       }
 
       setSubmitted(true)
