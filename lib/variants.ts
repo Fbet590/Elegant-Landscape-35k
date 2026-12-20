@@ -1,5 +1,14 @@
 import { VARIANT_OFFERS, type Offer, type VariantKey } from "@/lib/offers"
 
+export type HeroImage = {
+  src: string
+  alt: string
+  width: number
+  height: number
+  className: string
+  screenBlend: boolean
+}
+
 export type Variant = {
   key: VariantKey
   offer: Offer
@@ -16,14 +25,9 @@ export type Variant = {
     contentOverlay?: string
     contentPaddingTop?: string
     accentPosition?: "above" | "below"
-    accent: {
-      src: string
-      alt: string
-      width: number
-      height: number
-      className: string
-      screenBlend: boolean
-    }
+    accent: HeroImage
+    /** Shown directly under an "above" accent, aligned right. */
+    accentSecondary?: HeroImage
     preFormLine?: string
     preFormClassName?: string
     cta: string
@@ -226,6 +230,14 @@ export const VARIANTS: Record<VariantKey, Variant> = {
         width: 916,
         height: 388,
         className: "w-[230px] sm:w-[260px]",
+        screenBlend: false,
+      },
+      accentSecondary: {
+        src: "/images/backyard.png",
+        alt: "backyard",
+        width: 912,
+        height: 307,
+        className: "w-[250px] sm:w-[290px]",
         screenBlend: false,
       },
       cta: "Fill out our form below",

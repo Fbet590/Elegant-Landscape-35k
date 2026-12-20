@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, Check, CircleAlert, Shield, Sparkles, CreditCard, Clock, User, Mail, Phone as PhoneIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import type { Variant } from "@/lib/variants"
+import type { HeroImage, Variant } from "@/lib/variants"
 
 type StepConfig = {
   question: string
@@ -203,17 +203,21 @@ export function HeroSection({ variant }: { variant: Variant }) {
     </div>
   )
 
-  const accentImage = (
-    <Image
-      src={hero.accent.src}
-      alt={hero.accent.alt}
-      width={hero.accent.width}
-      height={hero.accent.height}
-      sizes="(max-width: 640px) 90vw, 360px"
-      className={cn("h-auto max-w-full", hero.accent.className)}
-      style={hero.accent.screenBlend ? { mixBlendMode: "screen" } : undefined}
-    />
-  )
+  function renderAccent(image: HeroImage) {
+    return (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes="(max-width: 640px) 90vw, 360px"
+        className={cn("h-auto max-w-full", image.className)}
+        style={image.screenBlend ? { mixBlendMode: "screen" } : undefined}
+      />
+    )
+  }
+
+  const accentImage = renderAccent(hero.accent)
 
   if (status === "success") {
     return (
@@ -241,7 +245,12 @@ export function HeroSection({ variant }: { variant: Variant }) {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop }}>
         {/* Left Text */}
         <div className="max-w-xl">
-          {hero.accentPosition === "above" && <div className="-ml-2 mb-2">{accentImage}</div>}
+          {hero.accentPosition === "above" && (
+            <div className="mb-2 flex flex-col">
+              <div className="-ml-2">{accentImage}</div>
+              {hero.accentSecondary && <div className="mt-1 self-end">{renderAccent(hero.accentSecondary)}</div>}
+            </div>
+          )}
           <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>
             {hero.lineOne && (
               <>
