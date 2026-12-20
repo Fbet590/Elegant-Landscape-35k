@@ -85,8 +85,8 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       accent: {
         src: "/images/fast-chrome.png",
         alt: "fast.",
-        width: 1400,
-        height: 751,
+        width: 1340,
+        height: 706,
         className: "w-[300px] sm:w-[340px]",
         screenBlend: false,
       },
