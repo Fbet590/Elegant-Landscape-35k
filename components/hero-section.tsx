@@ -226,7 +226,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
     <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
       {background}
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: "rgba(0, 0, 0, 0.34)" }}>
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop }}>
         {/* Left Text */}
         <div className="max-w-xl">
           <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>

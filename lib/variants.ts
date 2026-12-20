@@ -12,6 +12,8 @@ export type Variant = {
   hero: {
     lineOne: string
     lineTwo: string
+    contentOverlay?: string
+    contentPaddingTop?: string
     accent: {
       src: string
       alt: string
@@ -210,11 +212,11 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     },
     h1Weights: ["font-normal", "font-semibold"],
     hero: {
-      lineOne: "Your new backyard.",
-      lineTwo: "Done",
+      lineOne: "Your backyard.",
+      lineTwo: "Done right.",
+      contentOverlay: "rgba(0, 0, 0, 0.66)",
+      contentPaddingTop: "62px",
       accent: elegantly,
-      preFormLine: "Tell us your vision. We'll handle the rest.",
-      preFormClassName: "text-white/90",
       cta: "Fill out our form below",
     },
     form: {
