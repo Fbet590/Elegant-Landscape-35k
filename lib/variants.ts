@@ -90,8 +90,6 @@ export const VARIANTS: Record<VariantKey, Variant> = {
         className: "w-[300px] sm:w-[340px]",
         screenBlend: false,
       },
-      preFormLine: "Lock your project in before January fills.",
-      preFormClassName: "text-highlight font-bold",
       cta: "Claim My Spot →",
     },
     form: {
