@@ -265,7 +265,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
   }
 
   return (
-    <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
+    <section id="quote" className={cn("relative min-h-[600px] lg:min-h-[650px]", variant.editorial && "overflow-x-clip")}>
       {background}
 
       <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop, gap: variant.editorial ? "2px" : undefined }}>
