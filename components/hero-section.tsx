@@ -262,7 +262,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
         {/* Right: Multi-step Form */}
         <div className="w-full max-w-sm">
-          <div className="overflow-hidden rounded-2xl border-[3px] border-card-accent bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-card-accent,var(--v-accent))_35%,transparent)] ring-1 ring-card-accent/20">
+          <div className="overflow-hidden rounded-2xl border-[3px] border-card-accent bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-card-accent,var(--v-accent))_35%,transparent)] ring-1 ring-card-accent/20" style={{ fontFamily: "var(--v-font-form, var(--v-font-body))" }}>
             {/* Form headline */}
             <div className="bg-gradient-to-br from-brand to-brand-dark px-5 py-5">
               {form.inline ? (
@@ -272,7 +272,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                 </p>
               ) : (
                 <div className="text-center">
-                  <p className="font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[26px] font-semibold leading-tight text-form-headline text-balance">
+                  <p className="font-[family-name:var(--v-font-form,var(--v-font-display))] [font-style:var(--v-form-display-style,var(--v-display-style))] text-[26px] font-semibold leading-tight text-form-headline text-balance">
                     {form.headline}
                   </p>
                   <p className="mt-1 text-[16px] leading-snug text-on-brand">{form.sub}</p>

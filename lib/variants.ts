@@ -124,6 +124,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-on-cta": "#1B3A2F",
       "--v-form-headline": "#D2B27C",
       "--v-display-style": "italic",
+      "--v-form-display-style": "normal",
       "--v-logo-blend": "multiply",
     },
     h1Weights: ["font-normal", "font-semibold"],
@@ -137,7 +138,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     },
     form: {
       headline: "Begin Your Consultation",
-      sub: "We respond ASAP",
+      sub: "Takes 14 secs. No Commitment.",
       inline: false,
     },
   },
