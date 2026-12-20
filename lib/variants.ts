@@ -14,6 +14,7 @@ export type Variant = {
     lineTwo: string
     contentOverlay?: string
     contentPaddingTop?: string
+    accentPosition?: "above" | "below"
     accent: {
       src: string
       alt: string
@@ -216,7 +217,15 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       lineTwo: "Done right.",
       contentOverlay: "rgba(0, 0, 0, 0.66)",
       contentPaddingTop: "62px",
-      accent: elegantly,
+      accentPosition: "above",
+      accent: {
+        src: "/images/your-new-backyard.png",
+        alt: "Your new backyard",
+        width: 1216,
+        height: 465,
+        className: "w-[300px] sm:w-[340px]",
+        screenBlend: false,
+      },
       cta: "Fill out our form below",
     },
     form: {

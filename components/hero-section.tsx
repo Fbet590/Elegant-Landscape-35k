@@ -203,6 +203,18 @@ export function HeroSection({ variant }: { variant: Variant }) {
     </div>
   )
 
+  const accentImage = (
+    <Image
+      src={hero.accent.src}
+      alt={hero.accent.alt}
+      width={hero.accent.width}
+      height={hero.accent.height}
+      sizes="(max-width: 640px) 90vw, 360px"
+      className={cn("h-auto max-w-full", hero.accent.className)}
+      style={hero.accent.screenBlend ? { mixBlendMode: "screen" } : undefined}
+    />
+  )
+
   if (status === "success") {
     return (
       <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
@@ -229,23 +241,14 @@ export function HeroSection({ variant }: { variant: Variant }) {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop }}>
         {/* Left Text */}
         <div className="max-w-xl">
+          {hero.accentPosition === "above" && <div className="-ml-2 mb-2">{accentImage}</div>}
           <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>
             <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
             <br />
             <span className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}>{hero.lineTwo}</span>
           </h1>
 
-          <div className="mt-1 -ml-2">
-            <Image
-              src={hero.accent.src}
-              alt={hero.accent.alt}
-              width={hero.accent.width}
-              height={hero.accent.height}
-              sizes="(max-width: 640px) 90vw, 360px"
-              className={cn("h-auto max-w-full", hero.accent.className)}
-              style={hero.accent.screenBlend ? { mixBlendMode: "screen" } : undefined}
-            />
-          </div>
+          {hero.accentPosition !== "above" && <div className="mt-1 -ml-2">{accentImage}</div>}
 
           <div className="mt-6 flex flex-col items-center justify-center gap-4 text-center">
             {hero.preFormLine && (
