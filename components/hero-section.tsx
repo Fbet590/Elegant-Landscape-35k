@@ -229,7 +229,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: "rgba(0, 0, 0, 0.34)" }}>
         {/* Left Text */}
         <div className="max-w-xl">
-          <h1 className="font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance">
+          <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>
             <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
             <br />
             <span className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}>{hero.lineTwo}</span>
@@ -253,7 +253,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
             )}
             <a
               href="#quote"
-              className="inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg"
+              className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
             >
               {hero.cta}
             </a>
@@ -395,19 +395,19 @@ export function HeroSection({ variant }: { variant: Variant }) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-3.5">
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
             <Shield className="h-5 w-5 text-highlight" />
-            <span>Licensed C-27 #983517</span>
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Licensed C-27 #983517</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
             <Sparkles className="h-5 w-5 text-highlight" />
-            <span>FREE 3D Design</span>
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>FREE 3D Design</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
             <CreditCard className="h-5 w-5 text-highlight" />
-            <span>0% Down Financing</span>
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>0% Down Financing</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
             <Clock className="h-5 w-5 text-highlight" />
-            <span>Since 2013</span>
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Since 2013</span>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ export type Variant = {
   /** CSS custom properties applied to the page wrapper. Anything omitted falls back to the control defaults in globals.css. */
   theme: Record<string, string>
   h1Weights: [lineOne: string, lineTwo: string]
+  h1ClassName?: string
   /** Render the navbar on a white surface even when the page theme is dark. */
   navLight?: boolean
   hero: {
@@ -22,6 +23,7 @@ export type Variant = {
     preFormLine?: string
     preFormClassName?: string
     cta: string
+    ctaClassName?: string
   }
   form: {
     headline: string
@@ -127,12 +129,17 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-form-display-style": "normal",
       "--v-logo-blend": "multiply",
     },
-    h1Weights: ["font-normal", "font-semibold"],
+    h1Weights: [
+      "font-[family-name:var(--font-outfit)] font-bold leading-none not-italic",
+      "font-[family-name:var(--font-outfit)] font-light leading-none not-italic",
+    ],
+    h1ClassName: "font-extralight",
     hero: {
-      lineOne: "Backyards,",
-      lineTwo: "reimagined.",
+      lineOne: "Your Backyard.",
+      lineTwo: "Made",
       accent: elegantly,
       cta: "Request a Private Consultation",
+      ctaClassName: "font-[family-name:var(--font-libre-franklin)] font-semibold",
     },
     form: {
       headline: "Begin Your Consultation",
