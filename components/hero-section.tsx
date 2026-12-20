@@ -202,7 +202,19 @@ export function HeroSection({ variant }: { variant: Variant }) {
     if (hasError) setStatus("idle")
   }
 
-  const background = variant.editorial ? (
+  const background = hero.backgroundImage ? (
+    <div className="absolute inset-0" aria-hidden="true">
+      <Image
+        src={hero.backgroundImage.src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: hero.backgroundImage.position }}
+        priority
+      />
+    </div>
+  ) : variant.editorial ? (
     <div className="absolute inset-0" style={{ backgroundColor: "#ffffff" }} aria-hidden="true" />
   ) : (
     <div className="absolute inset-0">

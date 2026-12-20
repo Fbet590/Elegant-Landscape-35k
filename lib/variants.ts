@@ -30,6 +30,8 @@ export type Variant = {
     /** Shown directly under an "above" accent, aligned right. */
     accentSecondary?: HeroImage
     accentAfterHeading?: HeroImage
+    /** Replaces the default pergola photo behind the hero. */
+    backgroundImage?: { src: string; position: string }
     preFormLine?: string
     preFormClassName?: string
     cta: string
@@ -225,6 +227,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       lineTwo: "Done right.",
       contentOverlay: "transparent",
       contentPaddingTop: "130px",
+      backgroundImage: { src: "/images/hero-sky-pergola.jpg", position: "center bottom" },
       accentPosition: "above",
       accentAfterHeading: {
         src: "/images/lime-arrow.png",
