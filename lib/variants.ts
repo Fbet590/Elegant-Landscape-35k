@@ -9,6 +9,7 @@ export type Variant = {
   h1ClassName?: string
   /** Render the navbar on a white surface even when the page theme is dark. */
   navLight?: boolean
+  navBackground?: string
   hero: {
     lineOne: string
     lineTwo: string
@@ -191,6 +192,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
   e: {
     key: "e",
     offer: VARIANT_OFFERS.e,
+    navBackground: "rgba(251, 251, 251, 0.95)",
     theme: {
       "--background": "#F6EEDF",
       "--foreground": "#3B2A20",
