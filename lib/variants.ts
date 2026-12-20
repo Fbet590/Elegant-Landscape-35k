@@ -212,7 +212,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-surface": "#E8D5B7",
       "--v-field": "#FBF7EE",
       "--v-hero-overlay": "transparent",
-      "--v-hero-accent": "#FEFEFE",
+      "--v-hero-accent": "#000000",
       "--v-cta": "#E8D5B7",
       "--v-on-cta": "#3B2A20",
       "--v-form-headline": "#FFFFFF",
@@ -223,7 +223,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     hero: {
       lineOne: "",
       lineTwo: "Done right.",
-      contentOverlay: "rgba(0, 0, 0, 0.66)",
+      contentOverlay: "transparent",
       contentPaddingTop: "130px",
       accentPosition: "above",
       accentAfterHeading: {

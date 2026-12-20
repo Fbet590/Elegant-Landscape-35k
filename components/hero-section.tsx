@@ -202,7 +202,9 @@ export function HeroSection({ variant }: { variant: Variant }) {
     if (hasError) setStatus("idle")
   }
 
-  const background = (
+  const background = variant.editorial ? (
+    <div className="absolute inset-0" style={{ backgroundColor: "#ffffff" }} aria-hidden="true" />
+  ) : (
     <div className="absolute inset-0">
       <Image
         src="/images/hero-pergola.png"
@@ -338,7 +340,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
               <div ref={contentRef}>
                 <h3 className="ef-question text-[20px] font-bold text-foreground leading-snug">{currentStep.question}</h3>
-                {currentStep.hint && (
+                {currentStep.hint && !(variant.editorial && currentStep.field === "email") && (
                   <p className="ef-hint mt-1 text-[15px] text-muted-foreground/70 leading-snug">{currentStep.hint}</p>
                 )}
 

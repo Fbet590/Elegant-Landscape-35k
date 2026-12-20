@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { Menu, X, Phone } from "lucide-react"
 
@@ -16,36 +16,24 @@ const EDITORIAL_NAV_HEIGHT = 68
 
 export function Navbar({ light = false, editorial = false }: { light?: boolean; editorial?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
-
-  useEffect(() => {
-    if (!editorial) return
-    const update = () => {
-      const hero = document.getElementById("quote")
-      setPastHero(hero ? hero.getBoundingClientRect().bottom <= EDITORIAL_NAV_HEIGHT : window.scrollY > 0)
-    }
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    window.addEventListener("resize", update)
-    return () => {
-      window.removeEventListener("scroll", update)
-      window.removeEventListener("resize", update)
-    }
-  }, [editorial])
 
   if (editorial) {
-    const solid = pastHero || mobileOpen
     return (
       <header
-        className="editorial fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300"
-        style={{
-          backgroundColor: solid ? "var(--background)" : "transparent",
-          borderBottomColor: solid ? "var(--border)" : "transparent",
-        }}
+        className="editorial fixed inset-x-0 top-0 z-50 border-b"
+        style={
+          {
+            "--background": "#ffffff",
+            "--foreground": "#0f2a1e",
+            "--border": "rgb(15 42 30 / 0.12)",
+            backgroundColor: "#ffffff",
+            borderBottomColor: "rgb(15 42 30 / 0.12)",
+          } as React.CSSProperties
+        }
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5" style={{ height: EDITORIAL_NAV_HEIGHT }}>
           <Link href="/" className="flex items-center" aria-label="Elegant Landscape Inc. home">
-            <img src="/images/elegant-landscape-logo-cream.png" alt="Elegant Landscape Inc." className="h-10 w-auto object-contain" />
+            <img src="/images/elegant-landscape-logo-black.png" alt="Elegant Landscape Inc." className="h-10 w-auto object-contain" />
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
