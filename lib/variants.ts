@@ -18,7 +18,8 @@ export type Variant = {
   h1ClassName?: string
   /** Render the navbar on a white surface even when the page theme is dark. */
   navLight?: boolean
-  navBackground?: string
+  /** Repaints everything below the hero in the jewel-tone editorial palette (see .editorial in globals.css). */
+  editorial?: boolean
   hero: {
     lineOne: string
     lineTwo: string
@@ -28,6 +29,7 @@ export type Variant = {
     accent: HeroImage
     /** Shown directly under an "above" accent, aligned right. */
     accentSecondary?: HeroImage
+    accentAfterHeading?: HeroImage
     preFormLine?: string
     preFormClassName?: string
     cta: string
@@ -196,7 +198,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
   e: {
     key: "e",
     offer: VARIANT_OFFERS.e,
-    navBackground: "rgba(251, 251, 251, 0.95)",
+    editorial: true,
     theme: {
       "--background": "#F6EEDF",
       "--foreground": "#3B2A20",
@@ -210,7 +212,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-surface": "#E8D5B7",
       "--v-field": "#FBF7EE",
       "--v-hero-overlay": "transparent",
-      "--v-hero-accent": "#E8D5B7",
+      "--v-hero-accent": "#000000",
       "--v-cta": "#E8D5B7",
       "--v-on-cta": "#3B2A20",
       "--v-form-headline": "#FFFFFF",
@@ -221,9 +223,17 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     hero: {
       lineOne: "",
       lineTwo: "Done right.",
-      contentOverlay: "rgba(0, 0, 0, 0.66)",
-      contentPaddingTop: "62px",
+      contentOverlay: "transparent",
+      contentPaddingTop: "130px",
       accentPosition: "above",
+      accentAfterHeading: {
+        src: "/images/lime-arrow.png",
+        alt: "Lime arrow pointing down toward the form",
+        width: 712,
+        height: 913,
+        className: "w-52 sm:w-64 lg:w-72 lg:-scale-x-100",
+        screenBlend: false,
+      },
       accent: {
         src: "/images/your-new.png",
         alt: "Your new",
@@ -243,7 +253,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       cta: "Fill out our form below",
     },
     form: {
-      headline: "Start designing.",
+      headline: "Start Here!",
       sub: "Takes 17 seconds.",
       inline: false,
     },

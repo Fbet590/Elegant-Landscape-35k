@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import { ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { EditorialCarousel } from "@/components/editorial-carousel"
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -57,7 +58,15 @@ const testimonials = [
   },
 ]
 
-export function TestimonialsSection({ useSystemUiKicker = false, largeKicker = false }: { useSystemUiKicker?: boolean; largeKicker?: boolean }) {
+export function TestimonialsSection({
+  useSystemUiKicker = false,
+  largeKicker = false,
+  editorial = false,
+}: {
+  useSystemUiKicker?: boolean
+  largeKicker?: boolean
+  editorial?: boolean
+}) {
   const [current, setCurrent] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const itemsPerView = 1
@@ -73,10 +82,34 @@ export function TestimonialsSection({ useSystemUiKicker = false, largeKicker = f
   }, [maxIndex])
 
   useEffect(() => {
-    if (!isAutoPlaying) return
+    if (!isAutoPlaying || editorial) return
     const timer = setInterval(goNext, 5000)
     return () => clearInterval(timer)
-  }, [isAutoPlaying, goNext])
+  }, [isAutoPlaying, editorial, goNext])
+
+  if (editorial) {
+    return (
+      <section id="testimonials" className="border-t border-border" style={{ paddingTop: "32px" }}>
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center">
+            <p className="ed-eyebrow" style={{ fontSize: "16px" }}>&mdash; Testimonials &mdash;</p>
+            <h2 className="ed-heading mt-6">What our clients say</h2>
+          </div>
+
+          <EditorialCarousel label="Client reviews" className="mx-auto mt-20 max-w-[720px]">
+            {testimonials.map((t) => (
+              <article key={t.name} className="px-2 text-center">
+                <blockquote className="font-[family-name:var(--v-font-display)] text-[22px] font-normal italic leading-[1.6] text-foreground">
+                  {t.text}
+                </blockquote>
+                <p className="mt-6 text-[12px] uppercase tracking-[0.15em] text-highlight">{t.name}</p>
+              </article>
+            ))}
+          </EditorialCarousel>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section id="testimonials" className="bg-background py-16 lg:py-24">

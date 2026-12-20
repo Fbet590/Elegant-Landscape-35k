@@ -166,6 +166,201 @@
   }
 }
 
+/* Editorial jewel-tone scope used by /e below the hero. Re-points the neutral tokens so existing utilities resolve to the new palette. */
+.editorial {
+  --background: #0f2a1e;
+  --foreground: #f6f4ee;
+  --muted: #1e3a2a;
+  --muted-foreground: #b8b2a4;
+  --border: #1e3a2a;
+  --v-surface: #0f2a1e;
+  --v-accent: #c69344;
+  --v-brand: #c69344;
+  --v-brand-dark: #c69344;
+  --v-on-brand: #0f2a1e;
+  --v-font-display: var(--v-font-editorial, var(--font-fraunces));
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.editorial-surface,
+.editorial section,
+.editorial footer {
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23F6F4EE' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z'/%3E%3C/svg%3E");
+}
+
+.editorial section,
+.editorial footer {
+  padding-block: 7.5rem;
+}
+
+@media (min-width: 1024px) {
+  .editorial section {
+    padding-block: 8rem;
+  }
+}
+
+.ed-eyebrow {
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+}
+
+.ed-heading {
+  font-family: var(--v-font-display);
+  font-size: clamp(32px, 10.5vw, 44px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.editorial [role="dialog"],
+.editorial [role="dialog"] * {
+  border-radius: 2px;
+}
+
+/* Form card on /e: replaces the brand gradient card with a flat forest panel and gold hairline. */
+.editorial-form {
+  background-color: #142e22;
+  border: 1px solid var(--v-accent);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.editorial-form .ef-header {
+  background: none;
+  padding: 32px 24px 0;
+}
+
+.editorial-form .ef-title {
+  font-family: var(--v-font-display);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-sub {
+  margin-top: 8px;
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+}
+
+.editorial-form .ef-rule {
+  margin-top: 24px;
+  margin-bottom: 0;
+  background-color: var(--border);
+}
+
+.editorial-form .ef-dots > div {
+  width: 20px;
+  height: 2px;
+  border-radius: 0;
+  background-color: var(--border);
+}
+
+.editorial-form .ef-dots > div[data-state="active"],
+.editorial-form .ef-dots > div[data-state="done"] {
+  background-color: var(--v-accent);
+}
+
+.editorial-form .ef-question {
+  font-family: var(--v-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-hint {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.editorial-form .ef-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+}
+
+.editorial-form .ef-input {
+  height: 48px;
+  padding-block: 0;
+  background-color: #0f2a1e;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-input::placeholder {
+  color: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+
+.editorial-form .ef-input:focus {
+  background-color: #0f2a1e;
+  border-bottom-color: var(--v-accent);
+  box-shadow: none;
+}
+
+.editorial-form .ef-input[aria-invalid="true"] {
+  border-bottom-color: #ef4444;
+}
+
+.editorial-form .ef-back {
+  padding-inline: 0;
+  font-size: 14px;
+  font-weight: 400;
+  background: none;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.editorial-form .ef-back:disabled {
+  opacity: 0.35;
+}
+
+.editorial-form .ef-back:hover:not(:disabled) {
+  background: none;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-next {
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: var(--v-accent);
+  color: #0f2a1e;
+  border-radius: 2px;
+  box-shadow: none;
+  transform: none;
+}
+
+.editorial-form .ef-next:hover:not(:disabled) {
+  background-color: var(--v-accent);
+  filter: brightness(1.08);
+  box-shadow: none;
+  transform: none;
+}
+
+.editorial-form .ef-next:disabled {
+  opacity: 0.4;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

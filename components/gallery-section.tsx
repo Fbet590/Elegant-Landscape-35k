@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useState, useEffect, useCallback } from "react"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
+import { EditorialCarousel } from "@/components/editorial-carousel"
 
 const galleryImages = [
   { src: "/images/gallery-1.jpg", alt: "Outdoor kitchen with stone tile countertop" },
@@ -21,7 +22,7 @@ const galleryImages = [
   { src: "/images/gallery-14.jpg", alt: "Pergola with privacy wall and pavers" },
 ]
 
-export function GallerySection({ hideTagline = false }: { hideTagline?: boolean }) {
+export function GallerySection({ hideTagline = false, editorial = false }: { hideTagline?: boolean; editorial?: boolean }) {
   const [current, setCurrent] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
@@ -31,10 +32,10 @@ export function GallerySection({ hideTagline = false }: { hideTagline?: boolean 
 
   // Auto-scroll every 10 seconds (pause when lightbox is open)
   useEffect(() => {
-    if (lightboxIndex !== null) return
+    if (lightboxIndex !== null || editorial) return
     const interval = setInterval(goNext, 10000)
     return () => clearInterval(interval)
-  }, [goNext, lightboxIndex])
+  }, [goNext, lightboxIndex, editorial])
 
   // Manage body overflow and keyboard events when lightbox is open
   useEffect(() => {
@@ -79,52 +80,75 @@ export function GallerySection({ hideTagline = false }: { hideTagline?: boolean 
     <section id="gallery" className="bg-surface py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
-            Our Work
-          </p>
-          <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] leading-tight text-foreground lg:text-[36px] text-balance">
-            <span className="font-light text-[30px]">Recent</span>{" "}
-            <span className="font-extrabold text-[30px]">transformations.</span>
-          </h2>
-          {!hideTagline && (
-            <p className="mt-2 text-[20px] text-muted-foreground">
-              Imagine the possibilities for your own yard
-            </p>
+          {editorial ? (
+            <>
+              <p className="ed-eyebrow" style={{ fontSize: "16px" }}>&mdash; Our Work &mdash;</p>
+              <h2 className="ed-heading mt-6">Recent transformations</h2>
+            </>
+          ) : (
+            <>
+              <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
+                Our Work
+              </p>
+              <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] leading-tight text-foreground lg:text-[36px] text-balance">
+                <span className="font-light text-[30px]">Recent</span>{" "}
+                <span className="font-extrabold text-[30px]">transformations.</span>
+              </h2>
+              {!hideTagline && (
+                <p className="mt-2 text-[20px] text-muted-foreground">
+                  Imagine the possibilities for your own yard
+                </p>
+              )}
+            </>
           )}
         </div>
 
-        {/* Slideshow */}
-        <div className="relative mt-12 mx-auto max-w-5xl">
-          <button
-            onClick={() => openLightbox(current)}
-            className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
-            aria-label="Open image in lightbox"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={current}
-              src={galleryImages[current].src}
-              alt={galleryImages[current].alt}
-              className="aspect-[16/9] w-full object-cover rounded-2xl animate-in fade-in-0 duration-700"
-            />
-          </button>
-
-          {/* Dots */}
-          <div className="mt-6 flex items-center justify-center gap-1.5 flex-wrap">
-            {galleryImages.map((_, i) => (
+        {editorial ? (
+          <EditorialCarousel label="Project photos" className="mx-auto mt-20 max-w-5xl">
+            {galleryImages.map((image, i) => (
               <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === current
-                    ? "w-6 bg-brand"
-                    : "w-2 bg-brand/20 hover:bg-brand/40"
-                }`}
-                aria-label={`Go to image ${i + 1}`}
-              />
+                key={image.src}
+                onClick={() => openLightbox(i)}
+                className="block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[16/9]" />
+              </button>
             ))}
+          </EditorialCarousel>
+        ) : (
+          <div className="relative mt-12 mx-auto max-w-5xl">
+            <button
+              onClick={() => openLightbox(current)}
+              className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+              aria-label="Open image in lightbox"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={current}
+                src={galleryImages[current].src}
+                alt={galleryImages[current].alt}
+                className="aspect-[16/9] w-full object-cover rounded-2xl animate-in fade-in-0 duration-700"
+              />
+            </button>
+
+            {/* Dots */}
+            <div className="mt-6 flex items-center justify-center gap-1.5 flex-wrap">
+              {galleryImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrent(i)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === current
+                      ? "w-6 bg-brand"
+                      : "w-2 bg-brand/20 hover:bg-brand/40"
+                  }`}
+                  aria-label={`Go to image ${i + 1}`}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}

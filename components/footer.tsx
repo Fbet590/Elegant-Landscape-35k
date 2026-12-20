@@ -1,7 +1,10 @@
 import Link from "next/link"
 
+export function Footer({ editorial = false }: { editorial?: boolean }) {
+  if (editorial) {
+    return <footer style={{ paddingTop: "35px", paddingBottom: 0 }} />
+  }
 
-export function Footer() {
   return (
     <footer className="bg-surface border-t border-border/50 py-10">
       <div className="mx-auto max-w-7xl px-6">
