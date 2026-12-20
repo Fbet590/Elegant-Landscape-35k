@@ -273,7 +273,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
         <div className="max-w-xl">
           {hero.accentPosition === "above" && (
             <div className="mb-2 flex flex-col">
-              <div className="-ml-2">{accentImage}</div>
+              <div className="ml-2">{accentImage}</div>
               {hero.accentSecondary && <div className="mt-1 self-end">{renderAccent(hero.accentSecondary)}</div>}
             </div>
           )}
