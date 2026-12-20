@@ -44,6 +44,12 @@ const TEXT_ICONS: Record<StepConfig["icon"], React.ReactNode> = {
   phone: <PhoneIcon className="h-4 w-4 text-muted-foreground/50" />,
 }
 
+const FIELD_LABELS: Record<StepConfig["field"], string> = {
+  name: "Full name",
+  email: "Email address",
+  phone: "Phone number",
+}
+
 const EDITORIAL_TRUST_LABELS = ["Licensed C-27 #983517", "FREE 3D Design", "0% Down Financing", "Since 2013"]
 
 type SubmitStatus = "idle" | "submitting" | "error" | "success"
@@ -280,9 +286,15 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
         {/* Right: Multi-step Form */}
         <div className="w-full max-w-sm">
-          <div className="overflow-hidden rounded-2xl border-[3px] border-card-accent bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-card-accent,var(--v-accent))_35%,transparent)] ring-1 ring-card-accent/20" style={{ fontFamily: "var(--v-font-form, var(--v-font-body))" }}>
+          <div
+            className={cn(
+              "overflow-hidden rounded-2xl border-[3px] border-card-accent bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-card-accent,var(--v-accent))_35%,transparent)] ring-1 ring-card-accent/20",
+              variant.editorial && "editorial editorial-form"
+            )}
+            style={{ fontFamily: "var(--v-font-form, var(--v-font-body))" }}
+          >
             {/* Form headline */}
-            <div className="bg-gradient-to-br from-brand to-brand-dark px-5 py-5">
+            <div className="ef-header bg-gradient-to-br from-brand to-brand-dark px-5 py-5">
               {form.inline ? (
                 <p className="text-sm font-semibold uppercase tracking-wide text-center">
                   <span className="text-lg text-form-headline">{form.headline}</span>{" "}
@@ -290,21 +302,22 @@ export function HeroSection({ variant }: { variant: Variant }) {
                 </p>
               ) : (
                 <div className="text-center">
-                  <p className="font-[family-name:var(--v-font-form,var(--v-font-display))] [font-style:var(--v-form-display-style,var(--v-display-style))] text-[26px] font-semibold leading-tight text-form-headline text-balance">
+                  <p className="ef-title font-[family-name:var(--v-font-form,var(--v-font-display))] [font-style:var(--v-form-display-style,var(--v-display-style))] text-[26px] font-semibold leading-tight text-form-headline text-balance">
                     {form.headline}
                   </p>
-                  <p className="mt-1 text-[16px] leading-snug text-on-brand">{form.sub}</p>
+                  <p className="ef-sub mt-1 text-[16px] leading-snug text-on-brand">{form.sub}</p>
                 </div>
               )}
-              <div className="my-3 h-px bg-on-brand/20" />
+              <div className="ef-rule my-3 h-px bg-on-brand/20" />
             </div>
 
             <div className="px-5 pt-4 pb-5">
               {/* Step dots */}
-              <div className="flex items-center gap-1.5 mb-4">
+              <div className="ef-dots flex items-center gap-1.5 mb-4">
                 {STEPS.map((_, i) => (
                   <div
                     key={i}
+                    data-state={i === step ? "active" : i < step ? "done" : "idle"}
                     className={`h-1.5 rounded-full transition-all duration-500 ${
                       i === step ? "w-6 bg-brand" : i < step ? "w-3 bg-brand/50" : "w-3 bg-muted-foreground/15"
                     }`}
@@ -313,17 +326,24 @@ export function HeroSection({ variant }: { variant: Variant }) {
               </div>
 
               <div ref={contentRef}>
-                <h3 className="text-[20px] font-bold text-foreground leading-snug">{currentStep.question}</h3>
+                <h3 className="ef-question text-[20px] font-bold text-foreground leading-snug">{currentStep.question}</h3>
                 {currentStep.hint && (
-                  <p className="mt-1 text-[15px] text-muted-foreground/70 leading-snug">{currentStep.hint}</p>
+                  <p className="ef-hint mt-1 text-[15px] text-muted-foreground/70 leading-snug">{currentStep.hint}</p>
                 )}
 
                 <div className="mt-4 flex flex-col gap-2">
+                  {variant.editorial && (
+                    <label htmlFor="lead-field" className="ef-label">
+                      {FIELD_LABELS[currentStep.field]}
+                    </label>
+                  )}
                   <div className="relative">
                     <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
                       {TEXT_ICONS[currentStep.icon]}
                     </div>
                     <input
+                      id="lead-field"
+                      aria-invalid={phoneIsInvalid || undefined}
                       type={currentStep.field === "email" ? "email" : currentStep.field === "phone" ? "tel" : "text"}
                       inputMode={currentStep.field === "phone" ? "numeric" : undefined}
                       value={textInputs[currentStep.field]}
@@ -333,7 +353,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                       autoFocus
                       maxLength={currentStep.field === "phone" ? 14 : undefined}
                       className={cn(
-                        "w-full rounded-xl border bg-field py-3.5 pl-10 pr-4 text-[16px] text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/40 focus:bg-background focus:ring-2",
+                        "ef-input w-full rounded-xl border bg-field py-3.5 pl-10 pr-4 text-[16px] text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/40 focus:bg-background focus:ring-2",
                         phoneIsInvalid
                           ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
                           : "border-border focus:border-brand focus:ring-brand/15"
@@ -365,7 +385,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                   <button
                     type="button"
                     onClick={submitLead}
-                    className="mt-3 w-full rounded-[var(--v-btn-radius)] bg-brand px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-on-brand shadow-md transition-all hover:bg-brand-dark"
+                    className="ef-next mt-3 w-full rounded-[var(--v-btn-radius)] bg-brand px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-on-brand shadow-md transition-all hover:bg-brand-dark"
                   >
                     Try Again
                   </button>
@@ -377,7 +397,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                 <button
                   onClick={handlePrevious}
                   disabled={step === 0 || isSubmitting}
-                  className={`flex items-center gap-1 rounded-lg px-3 py-2 text-[16px] font-medium transition-all duration-200 ${
+                  className={`ef-back flex items-center gap-1 rounded-lg px-3 py-2 text-[16px] font-medium transition-all duration-200 ${
                     step === 0 || isSubmitting
                       ? "text-muted-foreground/30 cursor-not-allowed"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -392,7 +412,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                     onClick={handleNext}
                     disabled={!canProceed() || isSubmitting}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-[var(--v-btn-radius)] px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-on-brand transition-all duration-300",
+                      "ef-next flex items-center gap-1.5 rounded-[var(--v-btn-radius)] px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-on-brand transition-all duration-300",
                       canProceed() && !isSubmitting
                         ? "bg-brand shadow-md hover:bg-brand-dark hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:shadow-md"
                         : "bg-brand/25 cursor-not-allowed"
@@ -410,17 +430,18 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
       {/* Bottom Trust Badges */}
       {variant.editorial ? (
-        <div className="editorial editorial-surface relative border-t border-border">
-          <ul className="mx-auto grid max-w-7xl grid-cols-2 sm:flex sm:flex-wrap sm:justify-center">
-            {EDITORIAL_TRUST_LABELS.map((label) => (
-              <li
-                key={label}
-                className="border-border px-5 py-4 text-center text-[11px] font-medium uppercase tracking-[0.1em] text-foreground [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0 sm:[&:not(:first-child)]:border-l"
-              >
-                {label}
+        <div className="editorial editorial-surface relative px-6 py-30">
+          <ul className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-3">
+            {EDITORIAL_TRUST_LABELS.map((label, i) => (
+              <li key={label} className="flex items-center gap-4">
+                {i > 0 && <span aria-hidden="true" className="hidden size-1 rounded-full bg-highlight sm:block" />}
+                <span className="text-[11px] uppercase tracking-[0.15em] text-foreground/60">{label}</span>
               </li>
             ))}
           </ul>
+          <p className="mx-auto mt-14 max-w-xl text-center font-[family-name:var(--v-font-display)] text-[20px] italic leading-relaxed text-foreground text-balance">
+            Ten years of San Diego&apos;s finest backyards. Licensed and insured.
+          </p>
         </div>
       ) : (
       <div className="relative border-t border-white/10 bg-black/30">

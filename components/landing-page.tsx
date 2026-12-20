@@ -14,8 +14,8 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
     <>
       <TestimonialsSection useSystemUiKicker={variant.key === "c"} largeKicker={variant.key === "d"} editorial={editorial} />
       <GallerySection hideTagline={variant.key === "c" || variant.key === "d" || variant.key === "e"} editorial={editorial} />
-      <TrustBar editorial={editorial} />
-      <Footer />
+      {!editorial && <TrustBar />}
+      <Footer editorial={editorial} />
     </>
   )
 
@@ -25,7 +25,7 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
       style={{ ...variant.theme, fontFamily: "var(--v-font-body)" } as CSSProperties}
     >
       <main>
-        <Navbar light={variant.navLight} backgroundColor={variant.navBackground} />
+        <Navbar light={variant.navLight} editorial={editorial} />
         <HeroSection variant={variant} />
         {editorial ? <div className="editorial">{belowHero}</div> : belowHero}
       </main>

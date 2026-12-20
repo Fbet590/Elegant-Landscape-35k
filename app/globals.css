@@ -192,7 +192,7 @@
 
 .editorial section,
 .editorial footer {
-  padding-block: 6rem;
+  padding-block: 7.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -201,32 +201,164 @@
   }
 }
 
-.editorial-label {
+.ed-eyebrow {
   font-family: var(--v-font-body);
-  font-size: 12px;
+  font-size: 11px;
   font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0.15em;
+  font-weight: 400;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--v-accent);
+}
+
+.ed-heading {
+  font-family: var(--v-font-display);
+  font-size: clamp(32px, 10.5vw, 44px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.editorial [role="dialog"],
+.editorial [role="dialog"] * {
+  border-radius: 2px;
+}
+
+/* Form card on /e: replaces the brand gradient card with a flat forest panel and gold hairline. */
+.editorial-form {
+  background-color: #142e22;
+  border: 1px solid var(--v-accent);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.editorial-form .ef-header {
+  background: none;
+  padding: 32px 24px 0;
+}
+
+.editorial-form .ef-title {
+  font-family: var(--v-font-display);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
   color: var(--foreground);
 }
 
-.editorial footer p,
-.editorial footer a {
+.editorial-form .ef-sub {
+  margin-top: 8px;
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--muted-foreground);
 }
 
-.editorial footer img {
-  filter: grayscale(1) invert(1);
-  /* The logo sets mix-blend-mode inline, so this needs !important to switch it to screen on the dark surface. */
-  mix-blend-mode: screen !important;
-  opacity: 0.8;
+.editorial-form .ef-rule {
+  margin-top: 24px;
+  margin-bottom: 0;
+  background-color: var(--border);
 }
 
-.editorial footer .flex-col > .flex {
-  flex-wrap: wrap;
-  justify-content: center;
-  text-align: center;
+.editorial-form .ef-dots > div {
+  width: 20px;
+  height: 2px;
+  border-radius: 0;
+  background-color: var(--border);
+}
+
+.editorial-form .ef-dots > div[data-state="active"],
+.editorial-form .ef-dots > div[data-state="done"] {
+  background-color: var(--v-accent);
+}
+
+.editorial-form .ef-question {
+  font-family: var(--v-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-hint {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.editorial-form .ef-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+}
+
+.editorial-form .ef-input {
+  height: 48px;
+  padding-block: 0;
+  background-color: #0f2a1e;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-input::placeholder {
+  color: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+
+.editorial-form .ef-input:focus {
+  background-color: #0f2a1e;
+  border-bottom-color: var(--v-accent);
+  box-shadow: none;
+}
+
+.editorial-form .ef-input[aria-invalid="true"] {
+  border-bottom-color: #ef4444;
+}
+
+.editorial-form .ef-back {
+  padding-inline: 0;
+  font-size: 14px;
+  font-weight: 400;
+  background: none;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.editorial-form .ef-back:disabled {
+  opacity: 0.35;
+}
+
+.editorial-form .ef-back:hover:not(:disabled) {
+  background: none;
+  color: var(--foreground);
+}
+
+.editorial-form .ef-next {
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: var(--v-accent);
+  color: #0f2a1e;
+  border-radius: 2px;
+  box-shadow: none;
+  transform: none;
+}
+
+.editorial-form .ef-next:hover:not(:disabled) {
+  background-color: var(--v-accent);
+  filter: brightness(1.08);
+  box-shadow: none;
+  transform: none;
+}
+
+.editorial-form .ef-next:disabled {
+  opacity: 0.4;
 }
 
 @layer base {
