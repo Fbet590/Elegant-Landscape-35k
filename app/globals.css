@@ -229,7 +229,7 @@
 /* Form card on /e: replaces the brand gradient card with a flat forest panel and gold hairline. */
 .editorial-form {
   background-color: #142e22;
-  border: 1px solid var(--v-accent);
+  border: 3px solid var(--v-accent);
   border-radius: 6px;
   box-shadow: none;
 }
