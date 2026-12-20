@@ -2,15 +2,7 @@ import Link from "next/link"
 
 export function Footer({ editorial = false }: { editorial?: boolean }) {
   if (editorial) {
-    return (
-      <footer>
-        <div className="mx-auto flex max-w-7xl flex-col items-center px-6 text-center">
-          <span aria-hidden="true" className="block h-px w-[60px] bg-highlight" />
-          <p className="mt-10 text-[11px] uppercase tracking-[0.2em] text-foreground/50">Licensed · Bonded · Insured</p>
-          <p className="mt-6 text-[11px] text-foreground/40">&copy; 2026 Elegant Landscape Inc.</p>
-        </div>
-      </footer>
-    )
+    return <footer style={{ paddingTop: "35px", paddingBottom: 0 }} />
   }
 
   return (

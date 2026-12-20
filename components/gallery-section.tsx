@@ -81,7 +81,7 @@ export function GallerySection({ hideTagline = false, editorial = false }: { hid
         <div className="text-center">
           {editorial ? (
             <>
-              <p className="ed-eyebrow">&mdash; Our Work &mdash;</p>
+              <p className="ed-eyebrow" style={{ fontSize: "14px" }}>&mdash; Our Work &mdash;</p>
               <h2 className="ed-heading mt-6">Recent transformations</h2>
             </>
           ) : (

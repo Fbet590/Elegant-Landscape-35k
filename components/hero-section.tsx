@@ -50,7 +50,11 @@ const FIELD_LABELS: Record<StepConfig["field"], string> = {
   phone: "Phone number",
 }
 
-const EDITORIAL_TRUST_LABELS = ["Licensed C-27 #983517", "FREE 3D Design", "0% Down Financing", "Since 2013"]
+const EDITORIAL_TRUST_LABELS = [
+  { label: "Licensed C-27 #983517", color: "#f6f4ee" },
+  { label: "0% Down Financing", color: "#f6f4ee" },
+  { label: "Since 2013", color: "rgba(246, 244, 238, 0.98)" },
+]
 
 type SubmitStatus = "idle" | "submitting" | "error" | "success"
 
@@ -430,12 +434,12 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
       {/* Bottom Trust Badges */}
       {variant.editorial ? (
-        <div className="editorial editorial-surface relative px-6 py-30">
-          <ul className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-3">
-            {EDITORIAL_TRUST_LABELS.map((label, i) => (
-              <li key={label} className="flex items-center gap-4">
+        <div className="editorial editorial-surface relative px-6 py-30" style={{ paddingTop: "92px", paddingBottom: "72px" }}>
+          <ul className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-3" style={{ color: "#ffffff" }}>
+            {EDITORIAL_TRUST_LABELS.map((item, i) => (
+              <li key={item.label} className="flex items-center gap-4">
                 {i > 0 && <span aria-hidden="true" className="hidden size-1 rounded-full bg-highlight sm:block" />}
-                <span className="text-[11px] uppercase tracking-[0.15em] text-foreground/60">{label}</span>
+                <span className="text-[16px] uppercase tracking-[0.15em]" style={{ color: item.color }}>{item.label}</span>
               </li>
             ))}
           </ul>
