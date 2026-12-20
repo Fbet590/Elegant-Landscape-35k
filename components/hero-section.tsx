@@ -273,18 +273,25 @@ export function HeroSection({ variant }: { variant: Variant }) {
             <span className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}>{hero.lineTwo}</span>
           </h1>
 
+          {hero.accentAfterHeading && (
+            <div className="mt-3 flex justify-center">
+              {renderAccent(hero.accentAfterHeading)}
+            </div>
+          )}
           {hero.accentPosition !== "above" && <div className="mt-1 -ml-2">{accentImage}</div>}
 
           <div className="mt-6 flex flex-col items-center justify-center gap-4 text-center">
             {hero.preFormLine && (
               <p className={cn("text-xl leading-snug text-balance", hero.preFormClassName)}>{hero.preFormLine}</p>
             )}
-            <a
-              href="#quote"
-              className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
-            >
-              {hero.cta}
-            </a>
+            {!variant.editorial && (
+              <a
+                href="#quote"
+                className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
+              >
+                {hero.cta}
+              </a>
+            )}
           </div>
         </div>
 
@@ -434,7 +441,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
       {/* Bottom Trust Badges */}
       {variant.editorial ? (
-        <div className="editorial editorial-surface relative px-6 py-30" style={{ paddingTop: "92px", paddingBottom: "72px" }}>
+        <div className="editorial editorial-surface relative px-6 py-30" style={{ paddingTop: "22px", paddingBottom: "72px" }}>
           <ul className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-3" style={{ color: "#ffffff" }}>
             {EDITORIAL_TRUST_LABELS.map((item, i) => (
               <li key={item.label} className="flex items-center gap-4">
@@ -443,7 +450,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-14 max-w-xl text-center font-[family-name:var(--v-font-display)] text-[20px] italic leading-relaxed text-foreground text-balance">
+          <p className="mx-auto mt-24 max-w-xl text-center font-[family-name:var(--v-font-display)] text-[20px] italic leading-relaxed text-foreground text-balance">
             Ten years of San Diego&apos;s finest backyards. Licensed and insured.
           </p>
         </div>

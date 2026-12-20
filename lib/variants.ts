@@ -29,6 +29,7 @@ export type Variant = {
     accent: HeroImage
     /** Shown directly under an "above" accent, aligned right. */
     accentSecondary?: HeroImage
+    accentAfterHeading?: HeroImage
     preFormLine?: string
     preFormClassName?: string
     cta: string
@@ -225,6 +226,14 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       contentOverlay: "rgba(0, 0, 0, 0.66)",
       contentPaddingTop: "130px",
       accentPosition: "above",
+      accentAfterHeading: {
+        src: "/images/golden-arrow.png",
+        alt: "Golden arrow pointing down toward the form",
+        width: 112,
+        height: 144,
+        className: "w-14 sm:w-16",
+        screenBlend: false,
+      },
       accent: {
         src: "/images/your-new.png",
         alt: "Your new",

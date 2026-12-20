@@ -92,7 +92,7 @@ export function TestimonialsSection({
       <section id="testimonials" className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
-            <p className="ed-eyebrow" style={{ fontSize: "14px" }}>&mdash; Testimonials &mdash;</p>
+            <p className="ed-eyebrow" style={{ fontSize: "16px" }}>&mdash; Testimonials &mdash;</p>
             <h2 className="ed-heading mt-6">What our clients say</h2>
           </div>
 
