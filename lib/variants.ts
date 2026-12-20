@@ -242,7 +242,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
         alt: "Your new",
         width: 916,
         height: 388,
-        className: "w-[230px] sm:w-[260px]",
+        className: "w-[270px] sm:w-[310px]",
         screenBlend: false,
       },
       accentSecondary: {
@@ -250,7 +250,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
         alt: "backyard",
         width: 912,
         height: 307,
-        className: "w-[250px] sm:w-[290px]",
+        className: "mr-6 w-[250px] sm:mr-10 sm:w-[290px]",
         screenBlend: false,
       },
       cta: "Fill out our form below",
