@@ -101,6 +101,7 @@
   --color-brand-dark: var(--v-brand-dark);
   --color-on-brand: var(--v-on-brand);
   --color-highlight: var(--v-accent);
+  --color-card-accent: var(--v-card-accent, var(--v-accent));
   --color-surface: var(--v-surface);
   --color-field: var(--v-field);
   --color-hero-overlay: var(--v-hero-overlay);

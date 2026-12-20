@@ -262,7 +262,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
         {/* Right: Multi-step Form */}
         <div className="w-full max-w-sm">
-          <div className="overflow-hidden rounded-2xl border-[3px] border-highlight bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-accent)_35%,transparent)] ring-1 ring-highlight/20">
+          <div className="overflow-hidden rounded-2xl border-[3px] border-card-accent bg-background shadow-[0_25px_80px_-12px_color-mix(in_oklab,var(--v-card-accent,var(--v-accent))_35%,transparent)] ring-1 ring-card-accent/20">
             {/* Form headline */}
             <div className="bg-gradient-to-br from-brand to-brand-dark px-5 py-5">
               {form.inline ? (

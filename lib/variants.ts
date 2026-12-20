@@ -70,6 +70,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-brand-dark": "#E85A0B",
       "--v-on-brand": "#0A0A0A",
       "--v-accent": "#FF3B30",
+      "--v-card-accent": "#FF6B1A",
       "--v-surface": "#141414",
       "--v-field": "#171717",
       "--v-hero-overlay": "rgb(10 10 10 / 0.7)",
