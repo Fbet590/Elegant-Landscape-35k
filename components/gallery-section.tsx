@@ -76,10 +76,10 @@ export function GallerySection() {
   }
 
   return (
-    <section id="gallery" className="bg-[#f7f5f0] py-16 lg:py-24">
+    <section id="gallery" className="bg-[var(--v-soft)] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-[#2d5016]">
+          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-[color:var(--v-primary)]">
             Our Work
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-poppins)] leading-tight text-foreground lg:text-[36px] text-balance">
@@ -95,7 +95,7 @@ export function GallerySection() {
         <div className="relative mt-12 mx-auto max-w-5xl">
           <button
             onClick={() => openLightbox(current)}
-            className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2d5016] focus:ring-offset-2"
+            className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[color:var(--v-primary)] focus:ring-offset-2"
             aria-label="Open image in lightbox"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -115,8 +115,8 @@ export function GallerySection() {
                 onClick={() => setCurrent(i)}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i === current
-                    ? "w-6 bg-[#2d5016]"
-                    : "w-2 bg-[#2d5016]/20 hover:bg-[#2d5016]/40"
+                    ? "w-6 bg-[var(--v-primary)]"
+                    : "w-2 bg-[var(--v-primary)]/20 hover:bg-[var(--v-primary)]/40"
                 }`}
                 aria-label={`Go to image ${i + 1}`}
               />

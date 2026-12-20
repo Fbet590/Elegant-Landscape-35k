@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import Image from "next/image"
+import { CONTROL, type VariantConfig } from "@/lib/variants"
 import { ChevronLeft, ChevronRight, Check, CheckCircle, Shield, Sparkles, CreditCard, Clock, User, Mail, Phone as PhoneIcon } from "lucide-react"
 
 type StepConfig = {
@@ -49,7 +50,7 @@ const TEXT_ICONS: Record<string, React.ReactNode> = {
   phone: <PhoneIcon className="h-4 w-4 text-muted-foreground/50" />,
 }
 
-export function HeroSection() {
+export function HeroSection({ config = CONTROL }: { config?: VariantConfig }) {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<number, string | string[]>>({})
   const [textInputs, setTextInputs] = useState<Record<string, string>>({
@@ -58,6 +59,11 @@ export function HeroSection() {
     phone: "",
   })
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
+  // One stable Meta event id per visit, so a retry after a failed webhook never double-counts the Lead.
+  const leadEventId = useRef<string | null>(null)
+  const leadFired = useRef(false)
   const [direction, setDirection] = useState<"forward" | "backward">("forward")
   const contentRef = useRef<HTMLDivElement>(null)
   const prevStepRef = useRef(step)
@@ -140,15 +146,22 @@ export function HeroSection() {
 
   async function handleNext() {
     if (isLastStep) {
-      // Build payload from all answers
+      if (submitting || !canProceed()) return
+      setSubmitting(true)
+      setSubmitError(false)
+
       const payload = {
         name: textInputs.name,
         email: textInputs.email,
         phone: textInputs.phone,
+        variant: config.key,
+        offer: config.offer,
       }
 
-      // Fire the Lead event first so a slow or failed webhook can never swallow it
-      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+      // Fire the Lead event once, up front, so a slow or failed webhook can never swallow it
+      if (!leadFired.current && typeof window !== "undefined" && typeof window.fbq === "function") {
+        leadFired.current = true
+        leadEventId.current = `lead-${Date.now()}`
         window.fbq(
           "track",
           "Lead",
@@ -157,22 +170,25 @@ export function HeroSection() {
             value: 0,
             currency: "USD",
           },
-          { eventID: `lead-${Date.now()}` }
+          { eventID: leadEventId.current }
         )
       }
 
-      // Send to webhook via server-side API route to avoid CORS issues
+      // Send to webhook via server-side API route to avoid CORS issues.
+      // Only show the thank-you when the lead was actually delivered.
       try {
-        await fetch("/api/submit-quote", {
+        const res = await fetch("/api/submit-quote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         })
+        if (!res.ok) throw new Error(`submit failed: ${res.status}`)
+        setSubmitted(true)
       } catch {
-        // Still show thank-you even if webhook fails
+        setSubmitError(true)
+      } finally {
+        setSubmitting(false)
       }
-
-      setSubmitted(true)
       return
     }
     if (canProceed()) {
@@ -231,12 +247,12 @@ export function HeroSection() {
             className="object-cover object-[center_30%]"
             priority
           />
-        <div className="absolute inset-0 bg-[#000000]/50" />
+        <div className="absolute inset-0" style={{ background: "var(--v-overlay)" }} />
         </div>
         <div className="relative mx-auto flex max-w-7xl items-center justify-center px-6 py-24">
           <div className="w-full max-w-md rounded-2xl bg-background p-8 text-center shadow-2xl">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#2d5016]">
-              <Check className="h-8 w-8 text-[#ffffff]" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--v-primary)]">
+              <Check className="h-8 w-8 text-[color:var(--v-on-primary)]" />
             </div>
             <h2 className="mt-4 font-serif text-2xl text-foreground">Thank You!</h2>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -258,46 +274,69 @@ export function HeroSection() {
           className="object-cover object-[center_30%]"
           priority
         />
-        <div className="absolute inset-0 bg-[#000000]/50" />
+        <div className="absolute inset-0" style={{ background: "var(--v-overlay)" }} />
       </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20">
         {/* Left Text */}
         <div className="max-w-xl">
-          <h1 className="font-[family-name:var(--font-poppins)] text-[3rem] leading-[1.05] text-[#ffffff] md:text-[4rem] lg:text-[4.5rem] text-balance">
-            <span className="font-light">Transform your</span>
+          <h1
+            className={`font-[family-name:var(--v-display)] text-[3rem] leading-[1.05] text-[#ffffff] md:text-[4rem] lg:text-[4.5rem] text-balance ${config.h1Class ?? ""}`}
+          >
+            <span style={{ fontWeight: "var(--v-h1-light, 300)" }}>{config.headline.line1}</span>
             <br />
-            <span className="font-extrabold leading-none">outdoor space.</span>
+            <span className="leading-none" style={{ fontWeight: "var(--v-h1-bold, 800)", color: "var(--v-h1-accent, #ffffff)" }}>
+              {config.headline.line2}
+            </span>
           </h1>
 
           <div className="mt-1 -ml-2">
-            <img
-              src="/images/elegantly.png"
-              alt="Elegantly."
-              className="w-[320px] max-w-full"
-              style={{ mixBlendMode: "screen" }}
-            />
+            {config.accent.src ? (
+              <img
+                src={config.accent.src}
+                alt={config.accent.alt}
+                className="w-[320px] max-w-full"
+                style={{ mixBlendMode: "screen" }}
+              />
+            ) : (
+              <span className="block px-2 font-[family-name:var(--v-display)] text-[5rem] font-bold italic leading-none text-[color:var(--v-h1-accent,#ffffff)]">
+                {config.accent.fallbackText}
+              </span>
+            )}
           </div>
+
+          {config.preForm && (
+            <p className="mt-4 max-w-md text-[20px] font-medium leading-snug text-[#ffffff]/95">
+              {config.preForm}
+            </p>
+          )}
 
           <div className="mt-6 text-center flex items-center justify-center">
             <a
               href="#quote"
-              className="inline-flex items-center gap-2 rounded-full bg-[#ffffff] px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-[#1a2e0d] transition-all hover:bg-[#f0f0ec] hover:shadow-lg"
+              className="inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-[var(--v-cta-bg)] px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-[color:var(--v-cta-fg)] transition-all hover:bg-[var(--v-cta-bg-hover)] hover:shadow-lg"
             >
-              Choose Our $35K FLAT package
+              {config.cta}
             </a>
           </div>
         </div>
 
         {/* Right: Multi-step Form */}
         <div className="w-full max-w-sm">
-          <div className="rounded-2xl border-[3px] border-[#d4a017] bg-background shadow-[0_25px_80px_-12px_rgba(212,160,23,0.35)] overflow-hidden ring-1 ring-[#d4a017]/20">
+          <div className="rounded-2xl border-[3px] border-[color:var(--v-accent)] bg-background shadow-[0_25px_80px_-12px_rgba(212,160,23,0.35)] overflow-hidden ring-1 ring-[color:var(--v-accent)]/20">
             {/* Form headline */}
-            <div className="bg-gradient-to-br from-[#2d5016] to-[#1f3a0f] px-5 py-5">
-              <p className="text-sm font-semibold uppercase tracking-wide text-center">
-                <span className="text-lg text-[#d4a017]">Not Every Home Qualifies.</span>{" "}
-                <span className="text-lg text-[#ffffff]">But Yours Might. Let&apos;s Find out!</span>
+            <div className="bg-gradient-to-br from-[var(--v-header-from)] to-[var(--v-header-to)] px-5 py-5">
+              <p className={`text-sm font-semibold tracking-wide text-center ${config.formHeadline.upper ? "uppercase" : ""}`}>
+                {config.formHeadline.accent && (
+                  <>
+                    <span className="text-lg text-[color:var(--v-accent)]">{config.formHeadline.accent}</span>{" "}
+                  </>
+                )}
+                <span className="text-lg text-[#ffffff]">{config.formHeadline.main}</span>
               </p>
+              {config.formSub && (
+                <p className="mt-1 text-center text-[15px] text-[#ffffff]/85">{config.formSub}</p>
+              )}
               <div className="my-3 h-px bg-[#ffffff]/20" />
             </div>
 
@@ -309,9 +348,9 @@ export function HeroSection() {
                     key={i}
                     className={`h-1.5 rounded-full transition-all duration-500 ${
                       i === step
-                        ? "w-6 bg-[#2d5016]"
+                        ? "w-6 bg-[var(--v-primary)]"
                         : i < step
-                          ? "w-3 bg-[#2d5016]/50"
+                          ? "w-3 bg-[var(--v-primary)]/50"
                           : "w-3 bg-muted-foreground/12"
                     }`}
                   />
@@ -341,19 +380,19 @@ export function HeroSection() {
                           style={{ animationDelay: `${idx * 50}ms` }}
                           className={`group flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-left text-[16px] transition-all duration-200 animate-in fade-in-0 slide-in-from-bottom-1 ${
                             selected
-                              ? "border-[#2d5016] bg-[#2d5016]/10 text-foreground shadow-sm ring-1 ring-[#2d5016]/20"
-                              : "border-border bg-background text-foreground hover:border-[#2d5016]/50 hover:bg-[#f8f8f6] hover:shadow-sm"
+                              ? "border-[color:var(--v-primary)] bg-[var(--v-primary)]/10 text-foreground shadow-sm ring-1 ring-[color:var(--v-primary)]/20"
+                              : "border-border bg-background text-foreground hover:border-[color:var(--v-primary)]/50 hover:bg-[#f8f8f6] hover:shadow-sm"
                           }`}
                         >
                           <div
                             className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all duration-200 ${
                               selected
-                                ? "border-[#2d5016] bg-[#2d5016] scale-110"
-                                : "border-muted-foreground/25 group-hover:border-[#2d5016]/40"
+                                ? "border-[color:var(--v-primary)] bg-[var(--v-primary)] scale-110"
+                                : "border-muted-foreground/25 group-hover:border-[color:var(--v-primary)]/40"
                             }`}
                           >
                             {selected && (
-                              <Check className="h-2.5 w-2.5 text-[#ffffff]" />
+                              <Check className="h-2.5 w-2.5 text-[color:var(--v-on-primary)]" />
                             )}
                           </div>
                           <span className="font-medium leading-tight">{option.label}</span>
@@ -369,19 +408,19 @@ export function HeroSection() {
                         style={{ animationDelay: `${idx * 50}ms` }}
                         className={`group flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-left text-[16px] transition-all duration-200 animate-in fade-in-0 slide-in-from-bottom-1 ${
                           answers[step] === option.label
-                            ? "border-[#2d5016] bg-[#2d5016]/10 text-foreground shadow-sm ring-1 ring-[#2d5016]/20"
-                            : "border-border bg-background text-foreground hover:border-[#2d5016]/50 hover:bg-[#f8f8f6] hover:shadow-sm"
+                            ? "border-[color:var(--v-primary)] bg-[var(--v-primary)]/10 text-foreground shadow-sm ring-1 ring-[color:var(--v-primary)]/20"
+                            : "border-border bg-background text-foreground hover:border-[color:var(--v-primary)]/50 hover:bg-[#f8f8f6] hover:shadow-sm"
                         }`}
                       >
                         <div
                           className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
                             answers[step] === option.label
-                              ? "border-[#2d5016] bg-[#2d5016] scale-110"
-                              : "border-muted-foreground/25 group-hover:border-[#2d5016]/40"
+                              ? "border-[color:var(--v-primary)] bg-[var(--v-primary)] scale-110"
+                              : "border-muted-foreground/25 group-hover:border-[color:var(--v-primary)]/40"
                           }`}
                         >
                           {answers[step] === option.label && (
-                            <Check className="h-2.5 w-2.5 text-[#ffffff]" />
+                            <Check className="h-2.5 w-2.5 text-[color:var(--v-on-primary)]" />
                           )}
                         </div>
                         <span className="font-medium leading-tight">{option.label}</span>
@@ -406,7 +445,7 @@ export function HeroSection() {
                         className={`w-full rounded-xl border bg-[#fafaf9] py-3.5 text-[16px] text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/40 focus:bg-background focus:ring-2 ${
                           currentStep.field === "phone" && textInputs.phone.replace(/\D/g, "").length >= 10 && !isValidPhone(textInputs.phone)
                             ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                            : "border-border focus:border-[#2d5016] focus:ring-[#2d5016]/15"
+                            : "border-border focus:border-[color:var(--v-primary)] focus:ring-[color:var(--v-primary)]/15"
                         } ${currentStep.icon ? "pl-10 pr-4" : "px-4"}`}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" && canProceed()) handleNext()
@@ -423,6 +462,12 @@ export function HeroSection() {
                   )}
                 </div>
               </div>
+
+              {submitError && (
+                <div role="alert" className="mt-4 rounded-lg border border-red-300 bg-red-50 px-3 py-2.5 text-[14px] leading-snug text-red-700">
+                  We couldn&apos;t send your request. Your info is still here, so please tap Try Again.
+                </div>
+              )}
 
               {/* Navigation */}
               <div className="mt-5 flex items-center justify-between">
@@ -441,14 +486,14 @@ export function HeroSection() {
 
                 <button
                   onClick={handleNext}
-                  disabled={!canProceed()}
-                  className={`flex items-center gap-1.5 rounded-xl px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-[#ffffff] transition-all duration-300 ${
+                  disabled={!canProceed() || submitting}
+                  className={`flex items-center gap-1.5 rounded-[var(--v-btn-radius)] px-6 py-2.5 text-[16px] font-bold uppercase tracking-wider text-[color:var(--v-on-primary)] transition-all duration-300 ${
                     canProceed()
-                      ? "bg-[#2d5016] hover:bg-[#234012] shadow-md hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:shadow-md"
-                      : "bg-[#2d5016]/25 cursor-not-allowed"
+                      ? "bg-[var(--v-primary)] hover:bg-[var(--v-primary-dark)] shadow-md hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:shadow-md"
+                      : "bg-[var(--v-primary)]/25 cursor-not-allowed"
                   }`}
                 >
-                  {isLastStep ? "Check If My Space Qualifies" : "Continue"}
+                  {isLastStep ? (submitting ? "Sending..." : submitError ? "Try Again" : "Check If My Space Qualifies") : "Continue"}
                   {!isLastStep && <ChevronRight className="h-3.5 w-3.5" />}
                 </button>
               </div>
@@ -463,19 +508,19 @@ export function HeroSection() {
       <div className="relative border-t border-[#ffffff]/10 bg-[#000000]/30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-3.5">
           <div className="flex items-center gap-2 text-base text-[#d4d0c8] md:text-base">
-            <Shield className="h-5 w-5 text-[#d4a017]" />
+            <Shield className="h-5 w-5 text-[color:var(--v-accent)]" />
             <span>Licensed C-27 #983517</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8] md:text-base">
-            <Sparkles className="h-5 w-5 text-[#d4a017]" />
+            <Sparkles className="h-5 w-5 text-[color:var(--v-accent)]" />
             <span>FREE 3D Design</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8] md:text-base">
-            <CreditCard className="h-5 w-5 text-[#d4a017]" />
+            <CreditCard className="h-5 w-5 text-[color:var(--v-accent)]" />
             <span>0% Down Financing</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8] md:text-base">
-            <Clock className="h-5 w-5 text-[#d4a017]" />
+            <Clock className="h-5 w-5 text-[color:var(--v-accent)]" />
             <span>Since 2013</span>
           </div>
         </div>

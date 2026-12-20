@@ -82,10 +82,10 @@ export function TestimonialsSection() {
     <section id="testimonials" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#2d5016]">
+          <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[color:var(--v-primary)]">
             Client Reviews
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-poppins)] font-extrabold leading-tight text-foreground lg:text-[36px] text-balance">
+          <h2 className="mt-3 font-[family-name:var(--v-display)] font-extrabold leading-tight text-foreground lg:text-[36px] text-balance">
             <span className="font-light text-[30px]">What our</span>{" "}
             <span className="font-extrabold text-[30px]">clients say.</span>
           </h2>
@@ -107,7 +107,7 @@ export function TestimonialsSection() {
                   key={i}
                   className="w-full flex-shrink-0 px-2"
                 >
-                  <div className="mx-auto max-w-2xl rounded-2xl bg-[#f7f5f0] p-7">
+                  <div className="mx-auto max-w-2xl rounded-2xl bg-[var(--v-soft)] p-7">
                     {/* Stars */}
                     <div className="flex gap-0.5">
                       {[...Array(5)].map((_, si) => (
@@ -123,7 +123,7 @@ export function TestimonialsSection() {
                     {/* Name + Google */}
                     <div className="mt-5 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2d5016] text-xs font-bold text-[#ffffff]">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--v-primary)] text-xs font-bold text-[color:var(--v-on-primary)]">
                           {t.name.charAt(0)}
                         </div>
                         <span className="text-[20px] font-semibold text-foreground">{t.name}</span>
@@ -139,14 +139,14 @@ export function TestimonialsSection() {
           {/* Nav Arrows */}
           <button
             onClick={goPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[#2d5016]/30"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[color:var(--v-primary)]/30"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={goNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[#2d5016]/30"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 flex h-9 w-9 items-center justify-center rounded-full bg-background shadow-sm border border-border/60 text-foreground transition-colors hover:border-[color:var(--v-primary)]/30"
             aria-label="Next testimonial"
           >
             <ChevronRight className="h-4 w-4" />
@@ -159,7 +159,7 @@ export function TestimonialsSection() {
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === current ? "w-5 bg-[#2d5016]" : "w-1.5 bg-[#2d5016]/20"
+                  i === current ? "w-5 bg-[var(--v-primary)]" : "w-1.5 bg-[var(--v-primary)]/20"
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />

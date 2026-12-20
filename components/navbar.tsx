@@ -31,14 +31,14 @@ export function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-[13px] font-medium tracking-wide text-foreground/70 transition-colors hover:text-[#2d5016]"
+              className="text-[13px] font-medium tracking-wide text-foreground/70 transition-colors hover:text-[color:var(--v-primary)]"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="#quote"
-            className="flex items-center gap-1.5 rounded-full bg-[#2d5016] px-5 py-2 text-[13px] font-semibold text-[#ffffff] transition-all hover:bg-[#234012] hover:shadow-md"
+            className="flex items-center gap-1.5 rounded-full bg-[var(--v-primary)] px-5 py-2 text-[13px] font-semibold text-[color:var(--v-on-primary)] transition-all hover:bg-[var(--v-primary-dark)] hover:shadow-md"
           >
             <Phone className="h-3.5 w-3.5" />
             Book Your Free Quote
@@ -61,7 +61,7 @@ export function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-[#2d5016]"
+                className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-[color:var(--v-primary)]"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -69,7 +69,7 @@ export function Navbar() {
             ))}
             <Link
               href="#quote"
-              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#2d5016] px-5 py-3 text-[14px] font-semibold text-[#ffffff] transition-colors hover:bg-[#234012]"
+              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[var(--v-primary)] px-5 py-3 text-[14px] font-semibold text-[color:var(--v-on-primary)] transition-colors hover:bg-[var(--v-primary-dark)]"
               onClick={() => setMobileOpen(false)}
             >
               <Phone className="h-4 w-4" />

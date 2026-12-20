@@ -4,6 +4,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Variant theme defaults (control). Variants override these on their page wrapper. */
+  --v-primary: #2d5016;
+  --v-primary-dark: #234012;
+  --v-on-primary: #ffffff;
+  --v-header-from: #2d5016;
+  --v-header-to: #1f3a0f;
+  --v-accent: #d4a017;
+  --v-cta-bg: #ffffff;
+  --v-cta-bg-hover: #f0f0ec;
+  --v-cta-fg: #1a2e0d;
+  --v-soft: #f7f5f0;
+  --v-overlay: rgba(0, 0, 0, 0.5);
+  --v-display: var(--font-poppins);
+  --v-body: var(--font-sans);
+  --v-cta-radius: 9999px;
+  --v-btn-radius: 0.75rem;
   --background: #ffffff;
   --foreground: #1a1a1a;
   --card: #ffffff;
