@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, Check, CircleAlert, Shield, Sparkles, CreditCard, Clock, User, Mail, Phone as PhoneIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import type { Variant } from "@/lib/variants"
+import type { HeroImage, Variant } from "@/lib/variants"
 
 type StepConfig = {
   question: string
@@ -203,6 +203,22 @@ export function HeroSection({ variant }: { variant: Variant }) {
     </div>
   )
 
+  function renderAccent(image: HeroImage) {
+    return (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes="(max-width: 640px) 90vw, 360px"
+        className={cn("h-auto max-w-full", image.className)}
+        style={image.screenBlend ? { mixBlendMode: "screen" } : undefined}
+      />
+    )
+  }
+
+  const accentImage = renderAccent(hero.accent)
+
   if (status === "success") {
     return (
       <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
@@ -226,26 +242,26 @@ export function HeroSection({ variant }: { variant: Variant }) {
     <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
       {background}
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: "rgba(0, 0, 0, 0.64)" }}>
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop }}>
         {/* Left Text */}
         <div className="max-w-xl">
-          <h1 className="font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance">
-            <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
-            <br />
+          {hero.accentPosition === "above" && (
+            <div className="mb-2 flex flex-col">
+              <div className="-ml-2">{accentImage}</div>
+              {hero.accentSecondary && <div className="mt-1 self-end">{renderAccent(hero.accentSecondary)}</div>}
+            </div>
+          )}
+          <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>
+            {hero.lineOne && (
+              <>
+                <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
+                <br />
+              </>
+            )}
             <span className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}>{hero.lineTwo}</span>
           </h1>
 
-          <div className="mt-1 -ml-2">
-            <Image
-              src={hero.accent.src}
-              alt={hero.accent.alt}
-              width={hero.accent.width}
-              height={hero.accent.height}
-              sizes="(max-width: 640px) 90vw, 360px"
-              className={cn("h-auto max-w-full", hero.accent.className)}
-              style={hero.accent.screenBlend ? { mixBlendMode: "screen" } : undefined}
-            />
-          </div>
+          {hero.accentPosition !== "above" && <div className="mt-1 -ml-2">{accentImage}</div>}
 
           <div className="mt-6 flex flex-col items-center justify-center gap-4 text-center">
             {hero.preFormLine && (
@@ -253,7 +269,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
             )}
             <a
               href="#quote"
-              className="inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg"
+              className={cn("inline-flex items-center gap-2 rounded-[var(--v-cta-radius)] bg-cta px-6 py-3 text-[18px] font-bold uppercase tracking-wider text-on-cta transition-all hover:brightness-95 hover:shadow-lg", hero.ctaClassName)}
             >
               {hero.cta}
             </a>
@@ -394,20 +410,20 @@ export function HeroSection({ variant }: { variant: Variant }) {
       <div className="relative border-t border-white/10 bg-black/30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-3.5">
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Shield className="h-5 w-5 text-highlight" />
-            <span>Licensed C-27 #983517</span>
+            <Shield className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Licensed C-27 #983517</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Sparkles className="h-5 w-5 text-highlight" />
-            <span>FREE 3D Design</span>
+            <Sparkles className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>FREE 3D Design</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <CreditCard className="h-5 w-5 text-highlight" />
-            <span>0% Down Financing</span>
+            <CreditCard className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>{variant.key === "d" ? "0% Down Financing Available" : "0% Down Financing"}</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Clock className="h-5 w-5 text-highlight" />
-            <span>Since 2013</span>
+            <Clock className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Since 2013</span>
           </div>
         </div>
       </div>

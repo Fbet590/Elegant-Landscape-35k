@@ -21,7 +21,7 @@ const galleryImages = [
   { src: "/images/gallery-14.jpg", alt: "Pergola with privacy wall and pavers" },
 ]
 
-export function GallerySection() {
+export function GallerySection({ hideTagline = false }: { hideTagline?: boolean }) {
   const [current, setCurrent] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
@@ -86,9 +86,11 @@ export function GallerySection() {
             <span className="font-light text-[30px]">Recent</span>{" "}
             <span className="font-extrabold text-[30px]">transformations.</span>
           </h2>
-          <p className="mt-2 text-[20px] text-muted-foreground">
-            Imagine the possibilities for your own yard
-          </p>
+          {!hideTagline && (
+            <p className="mt-2 text-[20px] text-muted-foreground">
+              Imagine the possibilities for your own yard
+            </p>
+          )}
         </div>
 
         {/* Slideshow */}

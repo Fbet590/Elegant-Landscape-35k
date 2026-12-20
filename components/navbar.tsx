@@ -12,12 +12,12 @@ const navLinks = [
   { label: "FAQs", href: "#faqs" },
 ]
 
-export function Navbar({ light = false }: { light?: boolean }) {
+export function Navbar({ light = false, backgroundColor }: { light?: boolean; backgroundColor?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
     <header className={light ? "nav-light sticky top-0 z-50" : "sticky top-0 z-50"}>
-      <nav className="bg-background/95 backdrop-blur-sm border-b border-border/50 mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5">
+      <nav className="bg-background/95 backdrop-blur-sm border-b border-border/50 mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5" style={backgroundColor ? { backgroundColor } : undefined}>
         <Link href="/" className="flex items-center">
           <img
             src="/images/elegant-landscape-logo.jpg"

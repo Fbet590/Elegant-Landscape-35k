@@ -1,27 +1,37 @@
 import { VARIANT_OFFERS, type Offer, type VariantKey } from "@/lib/offers"
 
+export type HeroImage = {
+  src: string
+  alt: string
+  width: number
+  height: number
+  className: string
+  screenBlend: boolean
+}
+
 export type Variant = {
   key: VariantKey
   offer: Offer
   /** CSS custom properties applied to the page wrapper. Anything omitted falls back to the control defaults in globals.css. */
   theme: Record<string, string>
   h1Weights: [lineOne: string, lineTwo: string]
+  h1ClassName?: string
   /** Render the navbar on a white surface even when the page theme is dark. */
   navLight?: boolean
+  navBackground?: string
   hero: {
     lineOne: string
     lineTwo: string
-    accent: {
-      src: string
-      alt: string
-      width: number
-      height: number
-      className: string
-      screenBlend: boolean
-    }
+    contentOverlay?: string
+    contentPaddingTop?: string
+    accentPosition?: "above" | "below"
+    accent: HeroImage
+    /** Shown directly under an "above" accent, aligned right. */
+    accentSecondary?: HeroImage
     preFormLine?: string
     preFormClassName?: string
     cta: string
+    ctaClassName?: string
   }
   form: {
     headline: string
@@ -127,14 +137,17 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-form-display-style": "normal",
       "--v-logo-blend": "multiply",
     },
-    h1Weights: ["font-normal", "font-semibold"],
+    h1Weights: [
+      "font-[family-name:var(--font-outfit)] font-bold leading-none not-italic",
+      "font-[family-name:var(--font-outfit)] font-light leading-none not-italic",
+    ],
+    h1ClassName: "font-extralight",
     hero: {
-      lineOne: "Backyards,",
-      lineTwo: "reimagined.",
+      lineOne: "Your Backyard.",
+      lineTwo: "Made",
       accent: elegantly,
-      preFormLine: "10+ years serving San Diego's finest homes, licensed and insured.",
-      preFormClassName: "text-white/90",
       cta: "Request a Private Consultation",
+      ctaClassName: "font-[family-name:var(--font-libre-franklin)] font-semibold",
     },
     form: {
       headline: "Begin Your Consultation",
@@ -156,6 +169,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-brand-dark": "#0B3A64",
       "--v-on-brand": "#FFFFFF",
       "--v-accent": "#16A34A",
+      "--v-card-accent": "#9DC645",
       "--v-surface": "#F1F5F9",
       "--v-field": "#F8FAFC",
       "--v-hero-overlay": "transparent",
@@ -167,16 +181,14 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     },
     h1Weights: ["font-semibold", "font-semibold"],
     hero: {
-      lineOne: "Transform your",
-      lineTwo: "outdoor space.",
+      lineOne: "Transforming",
+      lineTwo: "outdoor spaces,",
       accent: elegantly,
-      preFormLine: "$35K flat.",
-      preFormClassName: "text-3xl font-bold text-white underline decoration-highlight decoration-4 underline-offset-8",
-      cta: "Start My Risk-Free Quote",
+      cta: "Start My Quote",
     },
     form: {
-      headline: "Have us reach out to you.",
-      sub: "No cost, no pressure, no commitment.",
+      headline: "Have us reach out to you!",
+      sub: "No pressure, no commitment.",
       inline: false,
     },
   },
@@ -184,6 +196,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
   e: {
     key: "e",
     offer: VARIANT_OFFERS.e,
+    navBackground: "rgba(251, 251, 251, 0.95)",
     theme: {
       "--background": "#F6EEDF",
       "--foreground": "#3B2A20",
@@ -206,11 +219,27 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     },
     h1Weights: ["font-normal", "font-semibold"],
     hero: {
-      lineOne: "Your new backyard.",
-      lineTwo: "Done",
-      accent: elegantly,
-      preFormLine: "Tell us your vision. We'll handle the rest.",
-      preFormClassName: "text-white/90",
+      lineOne: "",
+      lineTwo: "Done right.",
+      contentOverlay: "rgba(0, 0, 0, 0.66)",
+      contentPaddingTop: "62px",
+      accentPosition: "above",
+      accent: {
+        src: "/images/your-new.png",
+        alt: "Your new",
+        width: 916,
+        height: 388,
+        className: "w-[230px] sm:w-[260px]",
+        screenBlend: false,
+      },
+      accentSecondary: {
+        src: "/images/backyard.png",
+        alt: "backyard",
+        width: 912,
+        height: 307,
+        className: "w-[250px] sm:w-[290px]",
+        screenBlend: false,
+      },
       cta: "Fill out our form below",
     },
     form: {

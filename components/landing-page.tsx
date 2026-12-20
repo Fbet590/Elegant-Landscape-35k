@@ -15,10 +15,10 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
       style={{ ...variant.theme, fontFamily: "var(--v-font-body)" } as CSSProperties}
     >
       <main>
-        <Navbar light={variant.navLight} />
+        <Navbar light={variant.navLight} backgroundColor={variant.navBackground} />
         <HeroSection variant={variant} />
-        <TestimonialsSection />
-        <GallerySection />
+        <TestimonialsSection useSystemUiKicker={variant.key === "c"} largeKicker={variant.key === "d"} />
+        <GallerySection hideTagline={variant.key === "c" || variant.key === "d" || variant.key === "e"} />
         <TrustBar />
         <Footer />
       </main>
