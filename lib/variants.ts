@@ -227,11 +227,11 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       contentPaddingTop: "130px",
       accentPosition: "above",
       accentAfterHeading: {
-        src: "/images/golden-arrow.png",
-        alt: "Golden arrow pointing down toward the form",
-        width: 112,
-        height: 144,
-        className: "w-14 sm:w-16",
+        src: "/images/lime-arrow.png",
+        alt: "Lime arrow pointing down toward the form",
+        width: 712,
+        height: 913,
+        className: "w-52 sm:w-64 lg:w-72 lg:-scale-x-100",
         screenBlend: false,
       },
       accent: {

@@ -222,7 +222,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
         alt={image.alt}
         width={image.width}
         height={image.height}
-        sizes="(max-width: 640px) 90vw, 360px"
+        sizes="(max-width: 640px) 90vw, 400px"
         className={cn("h-auto max-w-full", image.className)}
         style={image.screenBlend ? { mixBlendMode: "screen" } : undefined}
       />
