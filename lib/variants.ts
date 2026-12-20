@@ -6,6 +6,8 @@ export type Variant = {
   /** CSS custom properties applied to the page wrapper. Anything omitted falls back to the control defaults in globals.css. */
   theme: Record<string, string>
   h1Weights: [lineOne: string, lineTwo: string]
+  /** Render the navbar on a white surface even when the page theme is dark. */
+  navLight?: boolean
   hero: {
     lineOne: string
     lineTwo: string
@@ -79,6 +81,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-on-cta": "#0A0A0A",
       "--v-form-headline": "#0A0A0A",
     },
+    navLight: true,
     h1Weights: ["font-bold", "font-bold"],
     hero: {
       lineOne: "Your NEW backyard.",

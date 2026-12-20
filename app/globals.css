@@ -147,6 +147,25 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* White navbar on dark variant themes: re-scope the neutral tokens for the header subtree only */
+@layer utilities {
+  .nav-light {
+    --background: #ffffff;
+    --foreground: #0a0a0a;
+    --muted: #f1f1f1;
+    --border: #e5e5e5;
+  }
+
+  .nav-light nav,
+  .nav-light > div {
+    background-color: #ffffff;
+  }
+
+  .nav-light a:hover {
+    color: var(--foreground);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -15,7 +15,7 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
       style={{ ...variant.theme, fontFamily: "var(--v-font-body)" } as CSSProperties}
     >
       <main>
-        <Navbar />
+        <Navbar light={variant.navLight} />
         <HeroSection variant={variant} />
         <TestimonialsSection />
         <GallerySection />
