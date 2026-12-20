@@ -18,7 +18,7 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
         <Navbar light={variant.navLight} backgroundColor={variant.navBackground} />
         <HeroSection variant={variant} />
         <TestimonialsSection useSystemUiKicker={variant.key === "c"} largeKicker={variant.key === "d"} />
-        <GallerySection hideTagline={variant.key === "c" || variant.key === "d"} />
+        <GallerySection hideTagline={variant.key === "c" || variant.key === "d" || variant.key === "e"} />
         <TrustBar />
         <Footer />
       </main>
