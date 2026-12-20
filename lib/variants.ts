@@ -132,8 +132,6 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       lineOne: "Backyards,",
       lineTwo: "reimagined.",
       accent: elegantly,
-      preFormLine: "10+ years serving San Diego's finest homes, licensed and insured.",
-      preFormClassName: "text-white/90",
       cta: "Request a Private Consultation",
     },
     form: {
