@@ -57,7 +57,7 @@ const testimonials = [
   },
 ]
 
-export function TestimonialsSection({ useSystemUiKicker = false }: { useSystemUiKicker?: boolean }) {
+export function TestimonialsSection({ useSystemUiKicker = false, largeKicker = false }: { useSystemUiKicker?: boolean; largeKicker?: boolean }) {
   const [current, setCurrent] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const itemsPerView = 1
@@ -82,7 +82,7 @@ export function TestimonialsSection({ useSystemUiKicker = false }: { useSystemUi
     <section id="testimonials" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-brand-dark" style={useSystemUiKicker ? { fontFamily: "system-ui" } : undefined}>
+          <p className={`${largeKicker ? "text-[16px]" : "text-[14px]"} font-semibold uppercase tracking-[0.18em] text-brand-dark`} style={useSystemUiKicker ? { fontFamily: "system-ui" } : undefined}>
             Client Reviews
           </p>
           <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] font-extrabold leading-tight text-foreground lg:text-[36px] text-balance">

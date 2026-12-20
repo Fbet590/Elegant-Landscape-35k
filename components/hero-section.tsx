@@ -394,19 +394,19 @@ export function HeroSection({ variant }: { variant: Variant }) {
       <div className="relative border-t border-white/10 bg-black/30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-3.5">
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Shield className="h-5 w-5 text-highlight" />
+            <Shield className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
             <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Licensed C-27 #983517</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Sparkles className="h-5 w-5 text-highlight" />
+            <Sparkles className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
             <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>FREE 3D Design</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <CreditCard className="h-5 w-5 text-highlight" />
-            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>0% Down Financing</span>
+            <CreditCard className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
+            <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>{variant.key === "d" ? "0% Down Financing Available" : "0% Down Financing"}</span>
           </div>
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
-            <Clock className="h-5 w-5 text-highlight" />
+            <Clock className="h-5 w-5 text-highlight" style={variant.key === "d" ? { color: "#2ca4d7" } : undefined} />
             <span style={variant.key === "c" ? { fontFamily: "system-ui" } : undefined}>Since 2013</span>
           </div>
         </div>
