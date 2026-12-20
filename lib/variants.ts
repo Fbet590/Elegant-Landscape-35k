@@ -212,7 +212,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       "--v-surface": "#E8D5B7",
       "--v-field": "#FBF7EE",
       "--v-hero-overlay": "transparent",
-      "--v-hero-accent": "#E8D5B7",
+      "--v-hero-accent": "#FEFEFE",
       "--v-cta": "#E8D5B7",
       "--v-on-cta": "#3B2A20",
       "--v-form-headline": "#FFFFFF",
