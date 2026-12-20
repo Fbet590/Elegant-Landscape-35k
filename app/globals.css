@@ -37,6 +37,23 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Landing-page variant tokens (defaults = control). Overridden per route in lib/variants.ts */
+  --v-brand: #2d5016;
+  --v-brand-dark: #234012;
+  --v-on-brand: #ffffff;
+  --v-accent: #d4a017;
+  --v-surface: #f7f5f0;
+  --v-field: #fafaf9;
+  --v-hero-overlay: rgb(0 0 0 / 0.5);
+  --v-hero-accent: #ffffff;
+  --v-cta: #ffffff;
+  --v-on-cta: #1a2e0d;
+  --v-form-headline: #d4a017;
+  --v-cta-radius: 9999px;
+  --v-btn-radius: 0.75rem;
+  --v-display-style: normal;
+  --v-logo-blend: normal;
 }
 
 .dark {
@@ -80,6 +97,18 @@
   --font-fraunces: var(--font-fraunces), 'Fraunces', Georgia, serif;
   --font-poppins: var(--font-poppins), 'Poppins', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-brand: var(--v-brand);
+  --color-brand-dark: var(--v-brand-dark);
+  --color-on-brand: var(--v-on-brand);
+  --color-highlight: var(--v-accent);
+  --color-card-accent: var(--v-card-accent, var(--v-accent));
+  --color-surface: var(--v-surface);
+  --color-field: var(--v-field);
+  --color-hero-overlay: var(--v-hero-overlay);
+  --color-hero-accent: var(--v-hero-accent);
+  --color-cta: var(--v-cta);
+  --color-on-cta: var(--v-on-cta);
+  --color-form-headline: var(--v-form-headline);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -118,6 +147,25 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* White navbar on dark variant themes: re-scope the neutral tokens for the header subtree only */
+@layer utilities {
+  .nav-light {
+    --background: #ffffff;
+    --foreground: #0a0a0a;
+    --muted: #f1f1f1;
+    --border: #e5e5e5;
+  }
+
+  .nav-light nav,
+  .nav-light > div {
+    background-color: #ffffff;
+  }
+
+  .nav-light a:hover {
+    color: var(--foreground);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -127,6 +175,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Defined on body because the next/font variables live on this element. A variant route overrides them on its wrapper. */
+    --v-font-display: var(--font-poppins);
+    --v-font-body: var(--font-sans);
   }
 }
 

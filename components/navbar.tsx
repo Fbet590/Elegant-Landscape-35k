@@ -12,17 +12,18 @@ const navLinks = [
   { label: "FAQs", href: "#faqs" },
 ]
 
-export function Navbar() {
+export function Navbar({ light = false }: { light?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className={light ? "nav-light sticky top-0 z-50" : "sticky top-0 z-50"}>
       <nav className="bg-background/95 backdrop-blur-sm border-b border-border/50 mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5">
         <Link href="/" className="flex items-center">
           <img
             src="/images/elegant-landscape-logo.jpg"
             alt="Elegant Landscape Inc."
             className="h-12 w-auto object-contain"
+            style={{ mixBlendMode: "var(--v-logo-blend)" as React.CSSProperties["mixBlendMode"] }}
           />
         </Link>
 
@@ -31,14 +32,14 @@ export function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-[13px] font-medium tracking-wide text-foreground/70 transition-colors hover:text-[#2d5016]"
+              className="text-[13px] font-medium tracking-wide text-foreground/70 transition-colors hover:text-brand-dark"
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="#quote"
-            className="flex items-center gap-1.5 rounded-full bg-[#2d5016] px-5 py-2 text-[13px] font-semibold text-[#ffffff] transition-all hover:bg-[#234012] hover:shadow-md"
+            className="flex items-center gap-1.5 rounded-[var(--v-cta-radius)] bg-brand px-5 py-2 text-[13px] font-semibold text-on-brand transition-all hover:bg-brand-dark hover:shadow-md"
           >
             <Phone className="h-3.5 w-3.5" />
             Book Your Free Quote
@@ -61,7 +62,7 @@ export function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-[#2d5016]"
+                className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-brand-dark"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -69,7 +70,7 @@ export function Navbar() {
             ))}
             <Link
               href="#quote"
-              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#2d5016] px-5 py-3 text-[14px] font-semibold text-[#ffffff] transition-colors hover:bg-[#234012]"
+              className="mt-3 flex items-center justify-center gap-2 rounded-[var(--v-cta-radius)] bg-brand px-5 py-3 text-[14px] font-semibold text-on-brand transition-colors hover:bg-brand-dark"
               onClick={() => setMobileOpen(false)}
             >
               <Phone className="h-4 w-4" />
