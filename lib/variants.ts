@@ -244,7 +244,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
       cta: "Fill out our form below",
     },
     form: {
-      headline: "Start designing.",
+      headline: "Start Here!",
       sub: "Takes 17 seconds.",
       inline: false,
     },

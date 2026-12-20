@@ -305,7 +305,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
                   <p className="ef-title font-[family-name:var(--v-font-form,var(--v-font-display))] [font-style:var(--v-form-display-style,var(--v-display-style))] text-[26px] font-semibold leading-tight text-form-headline text-balance">
                     {form.headline}
                   </p>
-                  <p className="ef-sub mt-1 text-[16px] leading-snug text-on-brand">{form.sub}</p>
+                  <p className="ef-sub mt-1 text-[16px] leading-snug text-on-brand" style={variant.editorial ? { fontSize: "16px" } : undefined}>{form.sub}</p>
                 </div>
               )}
               <div className="ef-rule my-3 h-px bg-on-brand/20" />
