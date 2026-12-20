@@ -243,8 +243,12 @@ export function HeroSection({ variant }: { variant: Variant }) {
         <div className="max-w-xl">
           {hero.accentPosition === "above" && <div className="-ml-2 mb-2">{accentImage}</div>}
           <h1 className={cn("font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] text-[3rem] leading-[1.05] text-white md:text-[4rem] lg:text-[4.5rem] text-balance", variant.h1ClassName)}>
-            <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
-            <br />
+            {hero.lineOne && (
+              <>
+                <span className={variant.h1Weights[0]}>{hero.lineOne}</span>
+                <br />
+              </>
+            )}
             <span className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}>{hero.lineTwo}</span>
           </h1>
 
