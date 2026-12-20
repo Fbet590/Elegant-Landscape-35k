@@ -57,12 +57,24 @@ const testimonials = [
   },
 ]
 
-export function TestimonialsSection({ useSystemUiKicker = false, largeKicker = false }: { useSystemUiKicker?: boolean; largeKicker?: boolean }) {
+const FEATURED_REVIEWER = "Mark Benjamin"
+
+export function TestimonialsSection({
+  useSystemUiKicker = false,
+  largeKicker = false,
+  editorial = false,
+}: {
+  useSystemUiKicker?: boolean
+  largeKicker?: boolean
+  editorial?: boolean
+}) {
   const [current, setCurrent] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const itemsPerView = 1
 
-  const maxIndex = testimonials.length - itemsPerView
+  const featured = testimonials.find((t) => t.name === FEATURED_REVIEWER)!
+  const items = editorial ? testimonials.filter((t) => t !== featured) : testimonials
+  const maxIndex = items.length - itemsPerView
 
   const goNext = useCallback(() => {
     setCurrent((prev) => (prev >= maxIndex ? 0 : prev + 1))
@@ -77,6 +89,89 @@ export function TestimonialsSection({ useSystemUiKicker = false, largeKicker = f
     const timer = setInterval(goNext, 5000)
     return () => clearInterval(timer)
   }, [isAutoPlaying, goNext])
+
+  if (editorial) {
+    return (
+      <section id="testimonials" className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="editorial-label text-center">What our clients say</h2>
+
+          <figure className="mx-auto mt-16 max-w-3xl text-center">
+            <span
+              aria-hidden="true"
+              className="block font-[family-name:var(--v-font-display)] text-[72px] font-medium leading-none text-highlight"
+            >
+              &ldquo;
+            </span>
+            <blockquote className="mt-2 font-[family-name:var(--v-font-display)] text-[28px] font-medium italic leading-[1.25] text-foreground text-balance md:text-[44px]">
+              {featured.text}
+            </blockquote>
+            <figcaption className="mt-8 text-[12px] font-medium uppercase tracking-[0.2em] text-highlight">
+              {featured.name}
+            </figcaption>
+          </figure>
+
+          <div
+            className="relative mx-auto mt-20 max-w-2xl"
+            onMouseEnter={() => setIsAutoPlaying(false)}
+            onMouseLeave={() => setIsAutoPlaying(true)}
+          >
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${current * 100}%)` }}
+              >
+                {items.map((t) => (
+                  <div key={t.name} className="w-full flex-shrink-0 px-2">
+                    <article className="border-y border-border py-10">
+                      <div className="flex gap-0.5" aria-label="5 out of 5 stars" role="img">
+                        {[...Array(5)].map((_, si) => (
+                          <Star key={si} className="h-3.5 w-3.5 fill-highlight text-highlight" aria-hidden="true" />
+                        ))}
+                      </div>
+                      <p className="mt-5 text-[18px] leading-relaxed text-foreground/80">{t.text}</p>
+                      <div className="mt-6 flex items-center justify-between">
+                        <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-highlight">{t.name}</span>
+                        <GoogleIcon className="h-5 w-5" />
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={goPrev}
+              className="absolute left-0 top-1/2 flex h-9 w-9 -translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-highlight"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={goNext}
+              className="absolute right-0 top-1/2 flex h-9 w-9 translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-highlight"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <div className="mt-8 flex items-center justify-center gap-1.5">
+              {items.map((t, i) => (
+                <button
+                  key={t.name}
+                  onClick={() => setCurrent(i)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === current ? "w-5 bg-highlight" : "w-1.5 bg-foreground/20"
+                  }`}
+                  aria-label={`Go to testimonial ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section id="testimonials" className="bg-background py-16 lg:py-24">

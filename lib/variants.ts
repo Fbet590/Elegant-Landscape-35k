@@ -19,6 +19,8 @@ export type Variant = {
   /** Render the navbar on a white surface even when the page theme is dark. */
   navLight?: boolean
   navBackground?: string
+  /** Repaints everything below the hero in the jewel-tone editorial palette (see .editorial in globals.css). */
+  editorial?: boolean
   hero: {
     lineOne: string
     lineTwo: string
@@ -197,6 +199,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
     key: "e",
     offer: VARIANT_OFFERS.e,
     navBackground: "rgba(251, 251, 251, 0.95)",
+    editorial: true,
     theme: {
       "--background": "#F6EEDF",
       "--foreground": "#3B2A20",

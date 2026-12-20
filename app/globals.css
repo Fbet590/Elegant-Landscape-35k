@@ -166,6 +166,69 @@
   }
 }
 
+/* Editorial jewel-tone scope used by /e below the hero. Re-points the neutral tokens so existing utilities resolve to the new palette. */
+.editorial {
+  --background: #0f2a1e;
+  --foreground: #f6f4ee;
+  --muted: #1e3a2a;
+  --muted-foreground: #b8b2a4;
+  --border: #1e3a2a;
+  --v-surface: #0f2a1e;
+  --v-accent: #c69344;
+  --v-brand: #c69344;
+  --v-brand-dark: #c69344;
+  --v-on-brand: #0f2a1e;
+  --v-font-display: var(--v-font-editorial, var(--font-fraunces));
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.editorial-surface,
+.editorial section,
+.editorial footer {
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23F6F4EE' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z'/%3E%3Cpath d='M28 14 42 28 28 42 14 28Z'/%3E%3C/svg%3E");
+}
+
+.editorial section,
+.editorial footer {
+  padding-block: 6rem;
+}
+
+@media (min-width: 1024px) {
+  .editorial section {
+    padding-block: 8rem;
+  }
+}
+
+.editorial-label {
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.editorial footer p,
+.editorial footer a {
+  color: var(--muted-foreground);
+}
+
+.editorial footer img {
+  filter: grayscale(1) invert(1);
+  /* The logo sets mix-blend-mode inline, so this needs !important to switch it to screen on the dark surface. */
+  mix-blend-mode: screen !important;
+  opacity: 0.8;
+}
+
+.editorial footer .flex-col > .flex {
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

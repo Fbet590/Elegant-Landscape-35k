@@ -9,6 +9,16 @@ import { cn } from "@/lib/utils"
 import type { Variant } from "@/lib/variants"
 
 export function LandingPage({ variant, fontClassName }: { variant: Variant; fontClassName?: string }) {
+  const editorial = Boolean(variant.editorial)
+  const belowHero = (
+    <>
+      <TestimonialsSection useSystemUiKicker={variant.key === "c"} largeKicker={variant.key === "d"} editorial={editorial} />
+      <GallerySection hideTagline={variant.key === "c" || variant.key === "d" || variant.key === "e"} editorial={editorial} />
+      <TrustBar editorial={editorial} />
+      <Footer />
+    </>
+  )
+
   return (
     <div
       className={cn("bg-background text-foreground", fontClassName)}
@@ -17,10 +27,7 @@ export function LandingPage({ variant, fontClassName }: { variant: Variant; font
       <main>
         <Navbar light={variant.navLight} backgroundColor={variant.navBackground} />
         <HeroSection variant={variant} />
-        <TestimonialsSection useSystemUiKicker={variant.key === "c"} largeKicker={variant.key === "d"} />
-        <GallerySection hideTagline={variant.key === "c" || variant.key === "d" || variant.key === "e"} />
-        <TrustBar />
-        <Footer />
+        {editorial ? <div className="editorial">{belowHero}</div> : belowHero}
       </main>
     </div>
   )

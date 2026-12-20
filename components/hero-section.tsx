@@ -44,6 +44,8 @@ const TEXT_ICONS: Record<StepConfig["icon"], React.ReactNode> = {
   phone: <PhoneIcon className="h-4 w-4 text-muted-foreground/50" />,
 }
 
+const EDITORIAL_TRUST_LABELS = ["Licensed C-27 #983517", "FREE 3D Design", "0% Down Financing", "Since 2013"]
+
 type SubmitStatus = "idle" | "submitting" | "error" | "success"
 
 function isValidEmail(email: string) {
@@ -407,6 +409,20 @@ export function HeroSection({ variant }: { variant: Variant }) {
       </div>
 
       {/* Bottom Trust Badges */}
+      {variant.editorial ? (
+        <div className="editorial editorial-surface relative border-t border-border">
+          <ul className="mx-auto grid max-w-7xl grid-cols-2 sm:flex sm:flex-wrap sm:justify-center">
+            {EDITORIAL_TRUST_LABELS.map((label) => (
+              <li
+                key={label}
+                className="border-border px-5 py-4 text-center text-[11px] font-medium uppercase tracking-[0.1em] text-foreground [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0 sm:[&:not(:first-child)]:border-l"
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
       <div className="relative border-t border-white/10 bg-black/30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-3.5">
           <div className="flex items-center gap-2 text-base text-[#d4d0c8]">
@@ -427,6 +443,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
           </div>
         </div>
       </div>
+      )}
     </section>
   )
 }

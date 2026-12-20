@@ -21,7 +21,7 @@ const galleryImages = [
   { src: "/images/gallery-14.jpg", alt: "Pergola with privacy wall and pavers" },
 ]
 
-export function GallerySection({ hideTagline = false }: { hideTagline?: boolean }) {
+export function GallerySection({ hideTagline = false, editorial = false }: { hideTagline?: boolean; editorial?: boolean }) {
   const [current, setCurrent] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
@@ -79,35 +79,61 @@ export function GallerySection({ hideTagline = false }: { hideTagline?: boolean 
     <section id="gallery" className="bg-surface py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
-            Our Work
-          </p>
-          <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] leading-tight text-foreground lg:text-[36px] text-balance">
-            <span className="font-light text-[30px]">Recent</span>{" "}
-            <span className="font-extrabold text-[30px]">transformations.</span>
-          </h2>
-          {!hideTagline && (
-            <p className="mt-2 text-[20px] text-muted-foreground">
-              Imagine the possibilities for your own yard
-            </p>
+          {editorial ? (
+            <h2 className="editorial-label">Recent transformations</h2>
+          ) : (
+            <>
+              <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
+                Our Work
+              </p>
+              <h2 className="mt-3 font-[family-name:var(--v-font-display)] [font-style:var(--v-display-style)] leading-tight text-foreground lg:text-[36px] text-balance">
+                <span className="font-light text-[30px]">Recent</span>{" "}
+                <span className="font-extrabold text-[30px]">transformations.</span>
+              </h2>
+              {!hideTagline && (
+                <p className="mt-2 text-[20px] text-muted-foreground">
+                  Imagine the possibilities for your own yard
+                </p>
+              )}
+            </>
           )}
         </div>
 
         {/* Slideshow */}
         <div className="relative mt-12 mx-auto max-w-5xl">
-          <button
-            onClick={() => openLightbox(current)}
-            className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
-            aria-label="Open image in lightbox"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={current}
-              src={galleryImages[current].src}
-              alt={galleryImages[current].alt}
-              className="aspect-[16/9] w-full object-cover rounded-2xl animate-in fade-in-0 duration-700"
-            />
-          </button>
+          {editorial ? (
+            <button
+              onClick={() => openLightbox(current)}
+              className="group block w-full cursor-pointer bg-foreground/20 p-3 text-left transition-colors duration-300 hover:bg-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+              aria-label={`Open image in lightbox: ${galleryImages[current].alt}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={current}
+                src={galleryImages[current].src}
+                alt=""
+                className="aspect-[16/9] w-full object-cover animate-in fade-in-0 duration-700"
+              />
+              <span className="relative mt-4 mb-1 inline-block pb-1.5 text-[12px] font-medium uppercase tracking-[0.15em] text-foreground">
+                {galleryImages[current].alt}
+                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-highlight transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+              </span>
+            </button>
+          ) : (
+            <button
+              onClick={() => openLightbox(current)}
+              className="relative block w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+              aria-label="Open image in lightbox"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={current}
+                src={galleryImages[current].src}
+                alt={galleryImages[current].alt}
+                className="aspect-[16/9] w-full object-cover rounded-2xl animate-in fade-in-0 duration-700"
+              />
+            </button>
+          )}
 
           {/* Dots */}
           <div className="mt-6 flex items-center justify-center gap-1.5 flex-wrap">

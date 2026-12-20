@@ -15,7 +15,21 @@ const trustItems = [
   },
 ]
 
-export function TrustBar() {
+export function TrustBar({ editorial = false }: { editorial?: boolean }) {
+  if (editorial) {
+    return (
+      <section aria-label="Licensed, bonded and insured" className="border-t border-border">
+        <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6">
+          {trustItems.map((item) => (
+            <li key={item.title} className="editorial-label">
+              {item.title}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
   return (
     <section className="bg-background border-t border-border/50 py-4">
       <div className="mx-auto max-w-5xl px-6">
