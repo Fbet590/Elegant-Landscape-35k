@@ -254,7 +254,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
     <section id="quote" className="relative min-h-[600px] lg:min-h-[650px]">
       {background}
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop }}>
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-18 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-20" style={{ backgroundColor: hero.contentOverlay ?? "rgba(0, 0, 0, 0.34)", paddingTop: hero.contentPaddingTop, gap: variant.editorial ? "2px" : undefined }}>
         {/* Left Text */}
         <div className="max-w-xl">
           {hero.accentPosition === "above" && (
@@ -441,7 +441,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
 
       {/* Bottom Trust Badges */}
       {variant.editorial ? (
-        <div className="editorial editorial-surface relative px-6 py-30" style={{ paddingTop: "22px", paddingBottom: "72px" }}>
+        <div className="editorial editorial-surface relative px-6 py-30" style={{ paddingTop: "22px", paddingBottom: "23px" }}>
           <ul className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-3" style={{ color: "#ffffff" }}>
             {EDITORIAL_TRUST_LABELS.map((item, i) => (
               <li key={item.label} className="flex items-center gap-4">
@@ -450,9 +450,6 @@ export function HeroSection({ variant }: { variant: Variant }) {
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-24 max-w-xl text-center font-[family-name:var(--v-font-display)] text-[20px] italic leading-relaxed text-foreground text-balance">
-            Ten years of San Diego&apos;s finest backyards. Licensed and insured.
-          </p>
         </div>
       ) : (
       <div className="relative border-t border-white/10 bg-black/30">

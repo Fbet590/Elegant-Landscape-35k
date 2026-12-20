@@ -89,7 +89,7 @@ export function TestimonialsSection({
 
   if (editorial) {
     return (
-      <section id="testimonials" className="border-t border-border">
+      <section id="testimonials" className="border-t border-border" style={{ paddingTop: "32px" }}>
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
             <p className="ed-eyebrow" style={{ fontSize: "16px" }}>&mdash; Testimonials &mdash;</p>
