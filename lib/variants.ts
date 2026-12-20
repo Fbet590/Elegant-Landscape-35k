@@ -242,7 +242,7 @@ export const VARIANTS: Record<VariantKey, Variant> = {
         alt: "Your new",
         width: 916,
         height: 388,
-        className: "w-[270px] sm:w-[310px]",
+        className: "-ml-6 w-[324px] max-w-none sm:ml-[74px] sm:w-[372px]",
         screenBlend: false,
       },
       accentSecondary: {
