@@ -18,10 +18,10 @@ const trustItems = [
 export function TrustBar({ editorial = false }: { editorial?: boolean }) {
   if (editorial) {
     return (
-      <section aria-label="Licensed, bonded and insured" className="border-t border-border">
+      <section aria-label="Licensed, bonded and insured" className="border-t border-border" style={{ paddingTop: "57px", paddingBottom: "44px" }}>
         <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6">
           {trustItems.map((item) => (
-            <li key={item.title} className="editorial-label">
+            <li key={item.title} className="editorial-label" style={{ fontSize: "16px" }}>
               {item.title}
             </li>
           ))}

@@ -92,7 +92,7 @@ export function TestimonialsSection({
 
   if (editorial) {
     return (
-      <section id="testimonials" className="border-t border-border">
+      <section id="testimonials" className="border-t border-border" style={{ paddingBottom: editorial ? "28px" : undefined }}>
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="editorial-label text-center">What our clients say</h2>
 
@@ -155,18 +155,6 @@ export function TestimonialsSection({
               <ChevronRight className="h-4 w-4" />
             </button>
 
-            <div className="mt-8 flex items-center justify-center gap-1.5">
-              {items.map((t, i) => (
-                <button
-                  key={t.name}
-                  onClick={() => setCurrent(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === current ? "w-5 bg-highlight" : "w-1.5 bg-foreground/20"
-                  }`}
-                  aria-label={`Go to testimonial ${i + 1}`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </section>

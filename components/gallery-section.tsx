@@ -80,7 +80,7 @@ export function GallerySection({ hideTagline = false, editorial = false }: { hid
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
           {editorial ? (
-            <h2 className="editorial-label">Recent transformations</h2>
+            <h2 className="editorial-label" style={{ fontSize: editorial ? "16px" : undefined }}>Recent transformations</h2>
           ) : (
             <>
               <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
