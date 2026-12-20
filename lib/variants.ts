@@ -1,0 +1,219 @@
+import { VARIANT_OFFERS, type Offer, type VariantKey } from "@/lib/offers"
+
+export type Variant = {
+  key: VariantKey
+  offer: Offer
+  /** CSS custom properties applied to the page wrapper. Anything omitted falls back to the control defaults in globals.css. */
+  theme: Record<string, string>
+  h1Weights: [lineOne: string, lineTwo: string]
+  hero: {
+    lineOne: string
+    lineTwo: string
+    accent: {
+      src: string
+      alt: string
+      width: number
+      height: number
+      className: string
+      screenBlend: boolean
+    }
+    preFormLine?: string
+    preFormClassName?: string
+    cta: string
+  }
+  form: {
+    headline: string
+    sub: string
+    /** Control keeps its original uppercase, single-paragraph header. */
+    inline: boolean
+  }
+}
+
+const elegantly = {
+  src: "/images/elegantly.png",
+  alt: "Elegantly.",
+  width: 1024,
+  height: 465,
+  className: "w-[320px]",
+  screenBlend: true,
+}
+
+export const VARIANTS: Record<VariantKey, Variant> = {
+  control: {
+    key: "control",
+    offer: VARIANT_OFFERS.control,
+    theme: {},
+    h1Weights: ["font-light", "font-extrabold"],
+    hero: {
+      lineOne: "Transform your",
+      lineTwo: "outdoor space.",
+      accent: elegantly,
+      cta: "Choose Our $35K FLAT package",
+    },
+    form: {
+      headline: "Not Every Home Qualifies.",
+      sub: "But Yours Might. Let's Find out!",
+      inline: true,
+    },
+  },
+
+  b: {
+    key: "b",
+    offer: VARIANT_OFFERS.b,
+    theme: {
+      "--background": "#0A0A0A",
+      "--foreground": "#FFFFFF",
+      "--muted": "#171717",
+      "--muted-foreground": "#A3A3A3",
+      "--border": "#2A2A2A",
+      "--v-brand": "#CDFF3C",
+      "--v-brand-dark": "#B4E62B",
+      "--v-on-brand": "#0A0A0A",
+      "--v-accent": "#FF3B30",
+      "--v-surface": "#141414",
+      "--v-field": "#171717",
+      "--v-hero-overlay": "rgb(10 10 10 / 0.7)",
+      "--v-hero-accent": "#CDFF3C",
+      "--v-cta": "#CDFF3C",
+      "--v-on-cta": "#0A0A0A",
+      "--v-form-headline": "#0A0A0A",
+    },
+    h1Weights: ["font-bold", "font-bold"],
+    hero: {
+      lineOne: "Your $35K backyard.",
+      lineTwo: "Built",
+      accent: {
+        src: "/images/fast-chrome.png",
+        alt: "fast.",
+        width: 1400,
+        height: 751,
+        className: "w-[300px] sm:w-[340px]",
+        screenBlend: false,
+      },
+      preFormLine: "Lock your project in before January fills.",
+      preFormClassName: "text-highlight font-bold",
+      cta: "Claim My Spot →",
+    },
+    form: {
+      headline: "Lock Your Spot",
+      sub: "60 seconds. 3 questions.",
+      inline: false,
+    },
+  },
+
+  c: {
+    key: "c",
+    offer: VARIANT_OFFERS.c,
+    theme: {
+      "--background": "#F5F1E8",
+      "--foreground": "#1B3A2F",
+      "--muted": "#EBE5D6",
+      "--muted-foreground": "#55695F",
+      "--border": "#D9D1BD",
+      "--v-brand": "#1B3A2F",
+      "--v-brand-dark": "#12271F",
+      "--v-on-brand": "#F5F1E8",
+      "--v-accent": "#B08D57",
+      "--v-surface": "#ECE6D6",
+      "--v-field": "#FBF8F1",
+      "--v-hero-overlay": "rgb(27 58 47 / 0.64)",
+      "--v-hero-accent": "#F5F1E8",
+      "--v-cta": "#F5F1E8",
+      "--v-on-cta": "#1B3A2F",
+      "--v-form-headline": "#D2B27C",
+      "--v-display-style": "italic",
+      "--v-logo-blend": "multiply",
+    },
+    h1Weights: ["font-normal", "font-semibold"],
+    hero: {
+      lineOne: "Backyards,",
+      lineTwo: "reimagined.",
+      accent: elegantly,
+      preFormLine: "10+ years serving San Diego's finest homes, licensed and insured.",
+      preFormClassName: "text-white/90",
+      cta: "Request a Private Consultation",
+    },
+    form: {
+      headline: "Begin Your Consultation",
+      sub: "We respond ASAP",
+      inline: false,
+    },
+  },
+
+  d: {
+    key: "d",
+    offer: VARIANT_OFFERS.d,
+    theme: {
+      "--background": "#FFFFFF",
+      "--foreground": "#0B1F33",
+      "--muted": "#F1F5F9",
+      "--muted-foreground": "#52616F",
+      "--border": "#E2E8F0",
+      "--v-brand": "#0F4C81",
+      "--v-brand-dark": "#0B3A64",
+      "--v-on-brand": "#FFFFFF",
+      "--v-accent": "#16A34A",
+      "--v-surface": "#F1F5F9",
+      "--v-field": "#F8FAFC",
+      "--v-hero-overlay": "rgb(8 36 64 / 0.62)",
+      "--v-hero-accent": "#FFFFFF",
+      "--v-cta": "#FFFFFF",
+      "--v-on-cta": "#0F4C81",
+      "--v-form-headline": "#FFFFFF",
+      "--v-cta-radius": "0.75rem",
+    },
+    h1Weights: ["font-semibold", "font-semibold"],
+    hero: {
+      lineOne: "Transform your",
+      lineTwo: "outdoor space.",
+      accent: elegantly,
+      preFormLine: "$35K flat.",
+      preFormClassName: "text-3xl font-bold text-white underline decoration-highlight decoration-4 underline-offset-8",
+      cta: "Start My Risk-Free Quote",
+    },
+    form: {
+      headline: "Have us reach out to you.",
+      sub: "No cost, no pressure, no commitment.",
+      inline: false,
+    },
+  },
+
+  e: {
+    key: "e",
+    offer: VARIANT_OFFERS.e,
+    theme: {
+      "--background": "#F6EEDF",
+      "--foreground": "#3B2A20",
+      "--muted": "#EFE4CF",
+      "--muted-foreground": "#6E5B4C",
+      "--border": "#DCC9A8",
+      "--v-brand": "#C65D3A",
+      "--v-brand-dark": "#9A4326",
+      "--v-on-brand": "#FFFFFF",
+      "--v-accent": "#9BAE8E",
+      "--v-surface": "#E8D5B7",
+      "--v-field": "#FBF7EE",
+      "--v-hero-overlay": "rgb(59 36 24 / 0.56)",
+      "--v-hero-accent": "#E8D5B7",
+      "--v-cta": "#E8D5B7",
+      "--v-on-cta": "#3B2A20",
+      "--v-form-headline": "#FFFFFF",
+      "--v-font-display": "var(--font-fraunces)",
+      "--v-logo-blend": "multiply",
+    },
+    h1Weights: ["font-normal", "font-semibold"],
+    hero: {
+      lineOne: "Your new backyard.",
+      lineTwo: "Done",
+      accent: elegantly,
+      preFormLine: "Tell us your vision. We'll handle the rest.",
+      preFormClassName: "text-white/90",
+      cta: "Fill out our form below",
+    },
+    form: {
+      headline: "Start designing.",
+      sub: "Takes 17 seconds.",
+      inline: false,
+    },
+  },
+}
