@@ -286,7 +286,7 @@ export function HeroSection({ variant }: { variant: Variant }) {
             )}
             <span
               className={cn(variant.h1Weights[1], "leading-none text-hero-accent")}
-              style={variant.editorial ? { textShadow: "0 2px 0 rgba(15, 42, 30, 0.7), 0 5px 14px rgba(15, 42, 30, 0.4)" } : undefined}
+              style={variant.editorial ? { textShadow: "0 2px 5px rgba(15, 42, 30, 0.22)" } : undefined}
             >
               {hero.lineTwo}
             </span>
