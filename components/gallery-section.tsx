@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useState, useEffect, useCallback } from "react"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
+import { EditorialCarousel } from "@/components/editorial-carousel"
 
 const galleryImages = [
   { src: "/images/gallery-1.jpg", alt: "Outdoor kitchen with stone tile countertop" },
@@ -103,19 +104,18 @@ export function GallerySection({ hideTagline = false, editorial = false }: { hid
         </div>
 
         {editorial ? (
-          <ul className="mx-auto mt-20 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
+          <EditorialCarousel label="Project photos" className="mx-auto mt-20 max-w-5xl">
             {galleryImages.map((image, i) => (
-              <li key={image.src}>
-                <button
-                  onClick={() => openLightbox(i)}
-                  className="block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                </button>
-              </li>
+              <button
+                key={image.src}
+                onClick={() => openLightbox(i)}
+                className="block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image.src} alt={image.alt} loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[16/9]" />
+              </button>
             ))}
-          </ul>
+          </EditorialCarousel>
         ) : (
           <div className="relative mt-12 mx-auto max-w-5xl">
             <button

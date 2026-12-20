@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import { ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { EditorialCarousel } from "@/components/editorial-carousel"
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -95,16 +96,16 @@ export function TestimonialsSection({
             <h2 className="ed-heading mt-6">What our clients say</h2>
           </div>
 
-          <ol className="mx-auto mt-20 max-w-[720px]">
+          <EditorialCarousel label="Client reviews" className="mx-auto mt-20 max-w-[720px]">
             {testimonials.map((t) => (
-              <li key={t.name} className="border-t border-border py-12 text-center first:border-t-0 first:pt-0 last:pb-0">
+              <article key={t.name} className="px-2 text-center">
                 <blockquote className="font-[family-name:var(--v-font-display)] text-[22px] font-normal italic leading-[1.6] text-foreground">
                   {t.text}
                 </blockquote>
                 <p className="mt-6 text-[12px] uppercase tracking-[0.15em] text-highlight">{t.name}</p>
-              </li>
+              </article>
             ))}
-          </ol>
+          </EditorialCarousel>
         </div>
       </section>
     )
