@@ -136,21 +136,22 @@ export function HeroSection({ variant }: { variant: Variant }) {
   function fireLeadEvent() {
     // One Lead per visitor submission: retries after a failed delivery must not double count
     if (leadEventIdRef.current) return
-    leadEventIdRef.current = `lead-${Date.now()}`
-    if (typeof window !== "undefined" && typeof window.fbq === "function") {
-      window.fbq(
-        "track",
-        "Lead",
-        {
-          content_name: "Free Quote Request",
-          value: 0,
-          currency: "USD",
-          variant: variant.key,
-          offer: variant.offer,
-        },
-        { eventID: leadEventIdRef.current }
-      )
-    }
+    if (typeof window === "undefined" || typeof window.fbq !== "function") return
+    // Only mark as sent once the pixel accepted it, so a retry can still fire if the pixel loaded late
+    const eventId = `lead-${Date.now()}`
+    window.fbq(
+      "track",
+      "Lead",
+      {
+        content_name: "Free Quote Request",
+        value: 0,
+        currency: "USD",
+        variant: variant.key,
+        offer: variant.offer,
+      },
+      { eventID: eventId }
+    )
+    leadEventIdRef.current = eventId
   }
 
   async function submitLead() {
